@@ -1,16 +1,20 @@
 import { Suspense } from 'react'
-import { Outlet } from 'react-router-dom'
-import { PageLoader, ScrollToTop } from '@/components/common'
+import { Outlet, useLocation } from 'react-router-dom'
+import { ScrollToTop } from '@/components/common'
+import { cn } from '@/lib/utils'
 import { Footer } from './Footer'
 import { Header } from './Header'
 
 export function MainLayout() {
+  const { pathname } = useLocation()
+  const isHome = pathname === '/'
+
   return (
     <div className="flex min-h-screen flex-col">
       <ScrollToTop />
       <Header />
-      <main className="flex-1">
-        <Suspense fallback={<PageLoader />}>
+      <main className={cn('flex-1', !isHome && 'pt-16')}>
+        <Suspense fallback={null}>
           <Outlet />
         </Suspense>
       </main>

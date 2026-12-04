@@ -1,4 +1,5 @@
 import { Container } from '@/components/ui'
+import { company } from '@/constant/company'
 
 const principles = [
   {
@@ -23,23 +24,21 @@ export function AboutIntroSection() {
     <section className="py-24 sm:py-32">
       <Container>
         <div className="max-w-2xl">
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-neutral-500">
+          <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-neutral-500">
             About the firm
           </p>
           <h1 className="mt-4 font-serif text-4xl font-normal leading-[1.08] tracking-tight text-neutral-900 sm:text-5xl">
-            A practice built on trust, precision, and accountability.
+            A practice built on <em className="italic text-primary">clarity, precision, and accountability.</em>
           </h1>
           <p className="mt-6 text-lg leading-8 text-neutral-600">
-            Pitaliya & Associates is a professional advisory firm serving individuals,
-            families, and growing businesses. We combine technical depth with a
-            practical, relationship-led approach.
+            {company.about}
           </p>
         </div>
 
         <div className="mt-16 grid gap-8 border-t border-neutral-200 pt-10 md:grid-cols-3">
           {principles.map((principle) => (
             <div key={principle.title}>
-              <h2 className="text-lg font-semibold text-neutral-900">
+              <h2 className="font-display text-lg font-semibold text-neutral-900">
                 {principle.title}
               </h2>
               <p className="mt-3 text-sm leading-6 text-neutral-600">
