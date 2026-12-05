@@ -1,9 +1,7 @@
-import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, BarChart3, Check, ChevronRight, ShieldCheck } from 'lucide-react'
 import { Container, RollingText } from '@/components/ui'
 import { company } from '@/constant/company'
-import { gsap, useGSAP } from '@/lib/gsap'
 
 const highlights = [
   { icon: Check, title: 'Accurate', detail: 'Reporting' },
@@ -12,24 +10,8 @@ const highlights = [
 ]
 
 export function HeroSection() {
-  const scope = useRef<HTMLElement>(null)
-  useGSAP(() => {
-    const mm = gsap.matchMedia()
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const accent = scope.current?.querySelector<HTMLElement>('[data-hero-accent]')
-      if (!accent) return
-
-      gsap.fromTo(accent,
-        { backgroundPosition: '100% 50%' },
-        { backgroundPosition: '0% 50%', duration: 1.25, delay: 0.2, ease: 'power3.out' },
-      )
-    })
-    return () => mm.revert()
-  }, { scope })
-
   return (
     <section
-      ref={scope}
       className="relative isolate overflow-clip bg-canvas"
       aria-labelledby="hero-title"
     >
@@ -46,8 +28,8 @@ export function HeroSection() {
         />
         <img
           src="/images/hero_section_hero_image-mobile.webp"
-          width={900}
-          height={578}
+          width={640}
+          height={411}
           alt="Pitalia & Associates Chartered Accountants firm professional hero image"
           title="Pitalia & Associates Chartered Accountants Vidisha"
           fetchPriority="high"
@@ -73,36 +55,23 @@ export function HeroSection() {
 
       <Container className="grid min-h-[100svh] items-end md:min-h-[600px] md:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] md:items-center lg:min-h-[660px] lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)]">
         <div className="relative z-10 max-w-[680px] pt-[48svh] pb-8 sm:pt-[50svh] sm:pb-10 md:py-24 lg:py-28">
-          <p
-            data-hero-reveal
-            className="font-display text-[11px] font-extrabold uppercase tracking-[0.2em] text-eyebrow md:text-xs md:text-ink"
-          >
+          <p className="font-display text-[11px] font-extrabold uppercase tracking-[0.2em] text-eyebrow md:text-xs md:text-ink">
             {company.profession}
           </p>
           <h1
-            data-hero-reveal
             id="hero-title"
             className="mt-2.5 max-w-[660px] font-serif text-[clamp(1.5rem,7vw,2.65rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-ink md:mt-3 md:text-[clamp(2.9rem,4.8vw,4.95rem)] md:leading-[0.9] md:tracking-[-0.06em]"
           >
             <span className="md:block">Accounting, </span>
             <span className="md:block">Taxation &amp;</span>
-            <span
-              data-hero-accent
-              className="block whitespace-nowrap pb-[0.06em] bg-[linear-gradient(110deg,#1262ac_0%,#1262ac_38%,#71bdff_52%,#1262ac_68%,#1262ac_100%)] bg-[length:230%_100%] bg-clip-text italic text-transparent md:-mb-[0.06em]"
-            >
+            <span className="animate-hero-shimmer block whitespace-nowrap pb-[0.06em] bg-[linear-gradient(110deg,#1262ac_0%,#1262ac_38%,#71bdff_52%,#1262ac_68%,#1262ac_100%)] bg-[length:230%_100%] bg-clip-text italic text-transparent md:-mb-[0.06em]">
               Compliance
             </span>
           </h1>
-          <p
-            data-hero-reveal
-            className="mt-4 max-w-[460px] text-[15px] leading-[1.5] text-ink-muted md:mt-6 md:text-[17px] md:leading-[1.45] md:text-ink"
-          >
+          <p className="mt-4 max-w-[460px] text-[15px] leading-[1.5] text-ink-muted md:mt-6 md:text-[17px] md:leading-[1.45] md:text-ink">
             {company.heroIntro}
           </p>
-          <div
-            data-hero-reveal
-            className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-3.5"
-          >
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-3.5">
             <Link
               className="group glass-border inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-navy px-5 font-display text-[14px] font-bold text-white shadow-[0_10px_24px_rgb(8_35_62_/_0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary sm:min-h-11 sm:w-auto sm:text-[13px] md:shadow-none"
               to="/contact"
@@ -121,7 +90,6 @@ export function HeroSection() {
             </a>
           </div>
           <div
-            data-hero-reveal
             className="mt-6 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5 md:mt-7"
             aria-label="Firm strengths"
           >

@@ -1,7 +1,5 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
-import { SeoProvider } from '@/seo'
-import 'lenis/dist/lenis.css'
 import './index.css'
 import { SmoothScroll } from '@/components/common'
 import App from './App.tsx'
@@ -9,11 +7,9 @@ import App from './App.tsx'
 const container = document.getElementById('root')!
 const app = (
   <StrictMode>
-    <SeoProvider>
-      <SmoothScroll>
-        <App />
-      </SmoothScroll>
-    </SeoProvider>
+    <SmoothScroll>
+      <App />
+    </SmoothScroll>
   </StrictMode>
 )
 

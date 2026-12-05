@@ -117,14 +117,81 @@ function seoStaticFilesPlugin(): Plugin {
   }
 }
 
+function optimizeHtmlCriticalPathPlugin(): Plugin {
+  return {
+    name: 'optimize-html-critical-path',
+    apply: 'build',
+    enforce: 'post',
+    generateBundle(_opts, bundle) {
+      for (const asset of Object.values(bundle)) {
+        if (asset.type !== 'asset' || !asset.fileName.endsWith('.html')) {
+          continue
+        }
+
+        let html = String(asset.source)
+
+        // 1. Inline render-blocking stylesheet to eliminate an extra RTT before FCP.
+        html = html.replace(
+          /<link\s+rel="stylesheet"[^>]*href="\/([^"]+\.css)"[^>]*>/gi,
+          (match, cssPath: string) => {
+            const cssAsset = bundle[cssPath]
+            if (cssAsset && cssAsset.type === 'asset') {
+              return `<style>${String(cssAsset.source)}</style>`
+            }
+            return match
+          },
+        )
+
+        // 2. Move LCP image preload links to the top of <head> right after viewport.
+        const imagePreloads: string[] = []
+        html = html.replace(
+          /<link\s+rel="preload"\s+as="image"[^>]*>\s*/gi,
+          (match) => {
+            imagePreloads.push(match.trim())
+            return ''
+          },
+        )
+        if (imagePreloads.length > 0) {
+          html = html.replace(
+            /(<meta\s+name="viewport"[^>]*>)/i,
+            `$1\n    ${imagePreloads.join('\n    ')}`,
+          )
+        }
+
+        // 3. Move module entry script to end of <body> so <head> stays non-blocking.
+        const moduleScripts: string[] = []
+        html = html.replace(
+          /<script\s+type="module"[^>]*src="[^"]+"[^>]*><\/script>\s*/gi,
+          (match) => {
+            moduleScripts.push(match.trim())
+            return ''
+          },
+        )
+        if (moduleScripts.length > 0) {
+          html = html.replace(
+            /<\/body>/i,
+            `  ${moduleScripts.join('\n    ')}\n  </body>`,
+          )
+        }
+
+        asset.source = html
+      }
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
+  build: {
+    modulePreload: false,
+  },
   plugins: [
     react(),
     tailwindcss(),
     babel({ presets: [reactCompilerPreset()] }),
     VitePWA({
       registerType: 'autoUpdate',
+      injectRegister: 'script-defer',
       includeAssets: [
         'favicon/favicon.ico',
         'favicon/favicon.svg',
@@ -169,6 +236,7 @@ export default defineConfig({
       additionalPrerenderRoutes: [...PRERENDER_ROUTES],
       previewMiddlewareFallback: '/index.html',
     }),
+    optimizeHtmlCriticalPathPlugin(),
     seoStaticFilesPlugin(),
     viteCompression({
       algorithm: 'gzip',

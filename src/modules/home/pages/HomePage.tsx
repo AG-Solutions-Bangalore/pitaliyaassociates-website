@@ -1,5 +1,4 @@
-import { useRef } from 'react'
-import { gsap, useGSAP } from '@/lib/gsap'
+import { useEffect, useRef } from 'react'
 import { HeroSection } from '../sections/HeroSection'
 import { ServicesSection } from '../sections/ServicesSection'
 import { AboutSection } from '../sections/AboutSection'
@@ -8,48 +7,61 @@ import { ProcessSection } from '../sections/ProcessSection'
 export default function HomePage() {
   const scope = useRef<HTMLDivElement>(null)
 
-  useGSAP(() => {
-    const mm = gsap.matchMedia()
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (media.matches) return
 
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const sections = gsap.utils.toArray<HTMLElement>('[data-motion-section]')
-      sections.forEach((section) => {
-        gsap.from(section, {
-          y: 30,
-          duration: 0.8,
-          ease: 'power3.out',
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 86%',
-            toggleActions: 'play none none none',
-            immediateRender: false,
-          },
-        })
-      })
+    let cancelled = false
+    let cleanup: (() => void) | undefined
 
-      const servicesSection = scope.current?.querySelector<HTMLElement>('#services')
-      const serviceImages = gsap.utils.toArray<HTMLElement>('[data-service-image]')
-      if (servicesSection && serviceImages.length > 0) {
-        gsap.from(serviceImages, {
-          y: 12,
-          scale: 0.94,
-          duration: 0.42,
-          ease: 'power2.out',
-          stagger: { each: 0.04, from: 'start' },
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: servicesSection,
-            start: 'top 94%',
-            toggleActions: 'play none none none',
-            immediateRender: false,
-          },
+    void import('@/lib/gsap').then(({ gsap }) => {
+      if (cancelled || !scope.current) return
+
+      const ctx = gsap.context(() => {
+        const sections = gsap.utils.toArray<HTMLElement>('[data-motion-section]')
+        sections.forEach((section) => {
+          gsap.from(section, {
+            y: 30,
+            duration: 0.7,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top 88%',
+              toggleActions: 'play none none none',
+              immediateRender: false,
+            },
+          })
         })
-      }
+
+        const servicesSection = scope.current?.querySelector<HTMLElement>('#services')
+        const serviceImages = gsap.utils.toArray<HTMLElement>('[data-service-image]')
+        if (servicesSection && serviceImages.length > 0) {
+          gsap.from(serviceImages, {
+            y: 12,
+            scale: 0.94,
+            duration: 0.42,
+            ease: 'power2.out',
+            stagger: { each: 0.04, from: 'start' },
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: servicesSection,
+              start: 'top 94%',
+              toggleActions: 'play none none none',
+              immediateRender: false,
+            },
+          })
+        }
+      }, scope)
+
+      cleanup = () => ctx.revert()
     })
 
-    return () => mm.revert()
-  }, { scope })
+    return () => {
+      cancelled = true
+      cleanup?.()
+    }
+  }, [])
 
   return (
     <div ref={scope}>

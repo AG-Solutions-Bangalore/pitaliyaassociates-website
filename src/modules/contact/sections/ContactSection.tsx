@@ -1,5 +1,5 @@
 import type { FormEvent } from 'react'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import {
   AlertCircle,
@@ -15,7 +15,6 @@ import {
 } from 'lucide-react'
 import { Container, RollingText } from '@/components/ui'
 import { company } from '@/constant/company'
-import { gsap, useGSAP } from '@/lib/gsap'
 import { CONTACT_FORM_WEBMCP } from '@/seo'
 
 const contactDetails = [
@@ -40,14 +39,43 @@ export function ContactSection() {
   const selectedService = searchParams.get('service') ?? ''
   const [submitState, setSubmitState] = useState<SubmitState>({ status: 'idle' })
 
-  useGSAP(() => {
-    const mm = gsap.matchMedia()
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.from('[data-contact-reveal]', { y: 24, duration: 0.75, stagger: 0.08, ease: 'power3.out', clearProps: 'transform' })
-      gsap.from('[data-contact-art]', { y: 24, scale: 0.9, rotation: -3, duration: 1, delay: 0.15, ease: 'back.out(1.25)', clearProps: 'transform' })
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (media.matches) return
+
+    let cancelled = false
+    let cleanup: (() => void) | undefined
+
+    void import('@/lib/gsap').then(({ gsap }) => {
+      if (cancelled || !scope.current) return
+
+      const ctx = gsap.context(() => {
+        gsap.from('[data-contact-reveal]', {
+          y: 20,
+          duration: 0.65,
+          stagger: 0.06,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        })
+        gsap.from('[data-contact-art]', {
+          y: 20,
+          scale: 0.92,
+          rotation: -2,
+          duration: 0.85,
+          delay: 0.1,
+          ease: 'back.out(1.2)',
+          clearProps: 'transform',
+        })
+      }, scope)
+
+      cleanup = () => ctx.revert()
     })
-    return () => mm.revert()
-  }, { scope })
+
+    return () => {
+      cancelled = true
+      cleanup?.()
+    }
+  }, [])
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()

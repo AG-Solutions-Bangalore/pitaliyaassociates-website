@@ -39,7 +39,8 @@ export function ServicesSection() {
                     height={320}
                     alt={`${title} service illustration by Pitalia & Associates`}
                     title={title}
-                    loading="eager"
+                    loading="lazy"
+                    fetchPriority="low"
                     decoding="async"
                     className="h-16 w-full object-contain transition-transform duration-200 group-hover:scale-105 sm:h-[88px]"
                   />
