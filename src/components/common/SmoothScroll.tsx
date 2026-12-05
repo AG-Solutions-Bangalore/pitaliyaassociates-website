@@ -24,13 +24,14 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     return () => window.clearTimeout(timer)
   }, [prefersReducedMotion])
 
-  if (prefersReducedMotion || !ready) {
-    return <>{children}</>
-  }
-
   return (
-    <Suspense fallback={<>{children}</>}>
-      <SmoothScrollClient>{children}</SmoothScrollClient>
-    </Suspense>
+    <>
+      {children}
+      {!prefersReducedMotion && ready ? (
+        <Suspense fallback={null}>
+          <SmoothScrollClient />
+        </Suspense>
+      ) : null}
+    </>
   )
 }

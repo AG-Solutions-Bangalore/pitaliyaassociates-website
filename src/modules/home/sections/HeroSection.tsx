@@ -64,7 +64,7 @@ export function HeroSection() {
           >
             <span className="md:block">Accounting, </span>
             <span className="md:block">Taxation &amp;</span>
-            <span className="animate-hero-shimmer block whitespace-nowrap pb-[0.06em] bg-[linear-gradient(110deg,#1262ac_0%,#1262ac_38%,#71bdff_52%,#1262ac_68%,#1262ac_100%)] bg-[length:230%_100%] bg-clip-text italic text-transparent md:-mb-[0.06em]">
+            <span className="block whitespace-nowrap pb-[0.06em] bg-[linear-gradient(110deg,#1262ac_0%,#1262ac_45%,#3c8ce7_100%)] bg-clip-text italic text-transparent md:-mb-[0.06em]">
               Compliance
             </span>
           </h1>

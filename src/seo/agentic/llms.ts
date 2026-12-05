@@ -91,3 +91,48 @@ export function generateLlmsTxt(
     '',
   ].join('\n')
 }
+
+/**
+ * Generates an Agentic Resource Discovery (ARD 1.0 / ai-catalog.json) manifest
+ * from the firm's single source of truth without inventing unverified endpoints.
+ */
+export function generateAiCatalogJson(): string {
+  const siteUrl = company.contact.website.replace(/\/+$/, '')
+  const hostname = siteUrl.replace(/^https?:\/\//i, '')
+
+  const catalog = {
+    specVersion: '1.0',
+    host: {
+      displayName: `${company.name} — ${company.profession}`,
+      identifier: hostname,
+      documentationUrl: `${siteUrl}/llms.txt`,
+    },
+    entries: [
+      {
+        identifier: `urn:ard:${hostname}:docs:llms`,
+        displayName: `${company.name} Machine-Readable Overview`,
+        type: 'text/markdown',
+        url: `${siteUrl}/llms.txt`,
+        description: company.description,
+        representativeQueries: [
+          `What services does ${company.name} offer?`,
+          `Where is ${company.name} located?`,
+          `How can I contact ${company.name}?`,
+        ],
+      },
+      {
+        identifier: `urn:ard:${hostname}:web:contact`,
+        displayName: 'Consultation Enquiry Form',
+        type: 'text/html',
+        url: toCanonicalUrl(siteUrl, '/contact'),
+        description: `Public consultation enquiry page for ${company.name} (${company.profession}).`,
+        representativeQueries: [
+          `Schedule a consultation with ${company.name}`,
+          `Send a tax or compliance enquiry to ${company.name}`,
+        ],
+      },
+    ],
+  }
+
+  return `${JSON.stringify(catalog, null, 2)}\n`
+}

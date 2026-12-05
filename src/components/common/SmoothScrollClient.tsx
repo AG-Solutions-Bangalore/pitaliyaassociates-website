@@ -1,5 +1,5 @@
 import 'lenis/dist/lenis.css'
-import { useEffect, type ReactNode } from 'react'
+import { useEffect } from 'react'
 import { ReactLenis, useLenis } from 'lenis/react'
 import { gsap, ScrollTrigger } from '@/lib/gsap'
 
@@ -25,11 +25,7 @@ function ScrollTriggerSync() {
   return null
 }
 
-export default function SmoothScrollClient({
-  children,
-}: {
-  children: ReactNode
-}) {
+export default function SmoothScrollClient() {
   return (
     <ReactLenis
       root
@@ -42,7 +38,6 @@ export default function SmoothScrollClient({
       }}
     >
       <ScrollTriggerSync />
-      {children}
     </ReactLenis>
   )
 }

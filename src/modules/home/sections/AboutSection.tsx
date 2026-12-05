@@ -13,7 +13,18 @@ export function AboutSection() {
     <section id="about" data-motion-section className="bg-canvas py-10 sm:py-14 lg:py-16" aria-labelledby="about-title">
       <Container className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] md:gap-[5vw] lg:gap-[7vw]">
         <div className="relative aspect-[16/10] min-h-[220px] overflow-hidden rounded-2xl bg-navy sm:rounded-[28px] md:aspect-auto md:min-h-[318px]">
-          <img src="/images/about-office-pitaliya.webp" width={1080} height={720} alt={`${company.name} office reception with branded navy feature wall`} title={`${company.name} office reception`} loading="lazy" decoding="async" className="h-full w-full object-cover object-[62%_center] md:min-h-[318px]" />
+          <img
+            src="/images/about-office-pitaliya.webp"
+            srcSet="/images/about-office-pitaliya-sm.webp 540w, /images/about-office-pitaliya.webp 1080w"
+            sizes="(max-width: 767px) 92vw, 480px"
+            width={1080}
+            height={720}
+            alt={`${company.name} office reception with branded navy feature wall`}
+            title={`${company.name} office reception`}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover object-[62%_center] md:min-h-[318px]"
+          />
         </div>
         <div className="max-w-147.5">
           <p className="flex items-center gap-4 font-display text-xs font-extrabold uppercase tracking-[0.2em] text-ink after:h-px after:w-11 after:bg-ink">About us</p>

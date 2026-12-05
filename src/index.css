@@ -203,19 +203,6 @@
   animation: backdrop-fade-in 0.22s ease-out both;
 }
 
-@keyframes hero-shimmer {
-  from {
-    background-position: 100% 50%;
-  }
-  to {
-    background-position: 0% 50%;
-  }
-}
-
-.animate-hero-shimmer {
-  animation: hero-shimmer 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

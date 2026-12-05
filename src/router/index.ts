@@ -1,11 +1,23 @@
+import { lazy } from 'react'
 import type { RouteObject } from 'react-router-dom'
 import { createBrowserRouter } from 'react-router-dom'
 import { MainLayout } from '@/components/layouts'
-import AboutPage from '@/modules/about/pages/AboutPage'
-import ContactPage from '@/modules/contact/pages/ContactPage'
 import HomePage from '@/modules/home/pages/HomePage'
-import { PrivacyPolicyPage, TermsConditionsPage } from '@/modules/legal'
-import NotFoundPage from '@/modules/not-found/pages/NotFoundPage'
+
+const loadAboutPage = () => import('@/modules/about/pages/AboutPage')
+const loadContactPage = () => import('@/modules/contact/pages/ContactPage')
+const loadLegalPages = () => import('@/modules/legal')
+const loadNotFoundPage = () => import('@/modules/not-found/pages/NotFoundPage')
+
+const AboutPage = lazy(loadAboutPage)
+const ContactPage = lazy(loadContactPage)
+const PrivacyPolicyPage = lazy(() =>
+  loadLegalPages().then((m) => ({ default: m.PrivacyPolicyPage })),
+)
+const TermsConditionsPage = lazy(() =>
+  loadLegalPages().then((m) => ({ default: m.TermsConditionsPage })),
+)
+const NotFoundPage = lazy(loadNotFoundPage)
 
 export const routes: RouteObject[] = [
   {
@@ -21,6 +33,26 @@ export const routes: RouteObject[] = [
     ],
   },
 ]
+
+export async function preloadMatchedRoute(pathname: string): Promise<void> {
+  const normalized = pathname.replace(/\/+$/, '') || '/'
+  switch (normalized) {
+    case '/':
+      return
+    case '/about':
+      await loadAboutPage()
+      return
+    case '/contact':
+      await loadContactPage()
+      return
+    case '/privacy-policy':
+    case '/terms-and-conditions':
+      await loadLegalPages()
+      return
+    default:
+      await loadNotFoundPage()
+  }
+}
 
 export function createAppRouter() {
   return createBrowserRouter(routes)

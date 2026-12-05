@@ -97,6 +97,8 @@ export function AboutIntroSection() {
             <div className="relative min-w-0 overflow-hidden rounded-2xl border border-white/15 bg-navy-dark shadow-[0_24px_50px_rgb(0_0_0_/_0.28)] sm:rounded-[1.5rem]">
               <img
                 src="/images/about-office-pitaliya.webp"
+                srcSet="/images/about-office-pitaliya-sm.webp 540w, /images/about-office-pitaliya.webp 1080w"
+                sizes="(max-width: 767px) 92vw, 480px"
                 width={1080}
                 height={720}
                 fetchPriority="high"
@@ -247,8 +249,8 @@ export function AboutIntroSection() {
                   >
                     <img
                       src={image}
-                      width={320}
-                      height={320}
+                      width={160}
+                      height={160}
                       alt={`${title} illustration`}
                       loading="lazy"
                       decoding="async"

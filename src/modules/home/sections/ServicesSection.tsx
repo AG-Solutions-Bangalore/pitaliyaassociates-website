@@ -35,8 +35,8 @@ export function ServicesSection() {
                   <img
                     data-service-image
                     src={image}
-                    width={320}
-                    height={320}
+                    width={160}
+                    height={160}
                     alt={`${title} service illustration by Pitalia & Associates`}
                     title={title}
                     loading="lazy"
@@ -46,7 +46,7 @@ export function ServicesSection() {
                   />
                 </div>
                 <div className="flex items-center justify-center gap-1.5 sm:justify-start sm:gap-2 sm:px-2 sm:pr-3">
-                  <Icon className="shrink-0 text-primary" size={16} strokeWidth={1.8} aria-hidden="true" />
+                  <Icon className="shrink-0 hidden md:flex text-primary" size={16} strokeWidth={1.8} aria-hidden="true" />
                   <h3 className="font-display text-[12px] font-extrabold leading-[1.12] tracking-[-0.03em] sm:text-[13px] lg:text-sm lg:leading-[1.05] lg:tracking-[-0.04em]">{title}</h3>
                 </div>
               </Link>

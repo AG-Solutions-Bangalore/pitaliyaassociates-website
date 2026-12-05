@@ -7,7 +7,7 @@ import compressionImport from 'vite-plugin-compression'
 import { VitePWA } from 'vite-plugin-pwa'
 import { vitePrerenderPlugin } from 'vite-prerender-plugin'
 import { company } from './src/constant/company.ts'
-import { generateLlmsTxt } from './src/seo/agentic/llms.ts'
+import { generateAiCatalogJson, generateLlmsTxt } from './src/seo/agentic/llms.ts'
 import { PRERENDER_ROUTES, toCanonicalUrl } from './src/seo/routes.ts'
 
 type ViteCompressionFn = (options?: {
@@ -49,12 +49,23 @@ function attachSeoStaticMiddleware(middlewares: {
     { path: '/sitemap.xml', type: 'application/xml; charset=utf-8', body: buildSitemapXml },
     { path: '/robots.txt', type: 'text/plain; charset=utf-8', body: buildRobotsTxt },
     { path: '/llms.txt', type: 'text/plain; charset=utf-8', body: generateLlmsTxt },
+    {
+      path: '/.well-known/ai-catalog.json',
+      type: 'application/json; charset=utf-8',
+      body: generateAiCatalogJson,
+    },
+    {
+      path: '/.well-known/ard.json',
+      type: 'application/json; charset=utf-8',
+      body: generateAiCatalogJson,
+    },
   ]
 
   for (const endpoint of endpoints) {
     middlewares.use(endpoint.path, (_req, res) => {
       res.statusCode = 200
       res.setHeader('Content-Type', endpoint.type)
+      res.setHeader('Access-Control-Allow-Origin', '*')
       res.end(endpoint.body())
     })
   }
@@ -112,6 +123,18 @@ function seoStaticFilesPlugin(): Plugin {
         type: 'asset',
         fileName: 'llms.txt',
         source: generateLlmsTxt(),
+      })
+
+      const catalogJson = generateAiCatalogJson()
+      this.emitFile({
+        type: 'asset',
+        fileName: '.well-known/ai-catalog.json',
+        source: catalogJson,
+      })
+      this.emitFile({
+        type: 'asset',
+        fileName: '.well-known/ard.json',
+        source: catalogJson,
       })
     },
   }
