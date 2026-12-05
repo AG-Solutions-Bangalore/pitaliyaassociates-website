@@ -23,13 +23,13 @@ export function Footer() {
     <footer className="relative overflow-hidden bg-navy-deep text-white">
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-[13%] right-[-8%] h-[280px] w-[780px] rotate-[-18deg] rounded-[50%] border border-primary/55 shadow-[0_0_0_10px_rgb(57_139_220_/_0.08),0_0_0_22px_rgb(57_139_220_/_0.05)]" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-[18%] right-[-11%] h-[260px] w-[720px] rotate-[-18deg] rounded-[50%] border border-primary/25" />
-      <Container className="relative z-10 grid gap-10 py-11 md:grid-cols-[1.3fr_1fr_0.9fr_0.9fr] md:gap-0 md:py-12 lg:grid-cols-[1.4fr_1fr_0.9fr_0.9fr_1.2fr]">
-        <div className="md:border-r md:border-white/15 md:pr-10">
+      <Container className="relative z-10 grid gap-9 py-10 sm:py-11 md:grid-cols-[1.35fr_repeat(3,minmax(0,1fr))] md:gap-x-6 md:gap-y-10 lg:grid-cols-[1.4fr_1fr_0.9fr_0.9fr_1.25fr] lg:gap-0 lg:py-12">
+        <div className="md:border-r md:border-white/15 md:pr-6 lg:pr-10">
           <Link to="/" className="flex items-center gap-3 text-white">
-            <span className="grid h-12 w-10 place-items-center -skew-x-6 font-serif text-[52px] font-bold italic leading-none text-white">{company.shortName.charAt(0)}</span>
-            <span className="grid gap-1 font-gotham leading-none"><strong className="text-[19px] font-extrabold tracking-[-0.045em]">{company.name}</strong><small className="text-[9px] font-bold uppercase tracking-[0.19em] text-white/75">{company.profession}</small></span>
+            <span className="grid h-12 w-10 place-items-center -skew-x-6 font-serif text-[48px] font-bold italic leading-none text-white sm:text-[52px]">{company.shortName.charAt(0)}</span>
+            <span className="grid gap-1 font-gotham leading-none"><strong className="text-[18px] font-extrabold tracking-[-0.045em] sm:text-[19px]">{company.name}</strong><small className="text-[9px] font-bold uppercase tracking-[0.19em] text-white/75">{company.profession}</small></span>
           </Link>
-          <p className="mt-5 max-w-[285px] text-[13px] leading-[1.65] text-white/80">{company.shortDescription}</p>
+          <p className="mt-4 max-w-[300px] text-[13px] leading-[1.65] text-white/80 sm:mt-5">{company.shortDescription}</p>
           <div className="mt-5 flex flex-wrap gap-2.5" aria-label="Social media">
             {company.socials.map((social) => {
               const { Icon, className, iconClassName } = socialIcons[social.id]
@@ -41,25 +41,32 @@ export function Footer() {
             })}
           </div>
         </div>
-        <div className="md:px-7">
-          <h2 className="mb-3 font-display text-[13px] font-bold">Services</h2>
-          {companyServices.map((service) => <a key={service.title} href="#services" className="mt-2 block w-fit text-[12px] text-white/80 transition-colors hover:text-white">{service.title}</a>)}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 md:col-span-3 md:grid-cols-3 md:gap-6 lg:contents">
+          <div className="lg:px-7">
+            <h2 className="mb-3 font-display text-[13px] font-bold">Services</h2>
+            {companyServices.map((service) => <a key={service.title} href="#services" className="mt-2 block w-fit text-[12px] text-white/80 transition-colors hover:text-white">{service.title}</a>)}
+          </div>
+          <div className="lg:px-7">
+            <h2 className="mb-3 font-display text-[13px] font-bold">Resources</h2>
+            {['Case Studies', 'Insights & Articles', 'Tax Updates', 'FAQs'].map((item) => <a key={item} href="#process" className="mt-2 block w-fit text-[12px] text-white/80 transition-colors hover:text-white">{item}</a>)}
+          </div>
+          <div className="col-span-2 sm:col-span-1 lg:px-7">
+            <h2 className="mb-3 font-display text-[13px] font-bold">Company</h2>
+            <div className="grid grid-cols-2 gap-x-6 sm:block">
+              <Link to="/about" className="mt-2 block w-fit text-[12px] text-white/80 transition-colors hover:text-white">About Us</Link>
+              <Link to="/about" className="mt-2 block w-fit text-[12px] text-white/80 transition-colors hover:text-white">Our Team</Link>
+              <Link to="/contact" className="mt-2 block w-fit text-[12px] text-white/80 transition-colors hover:text-white">Careers</Link>
+              <Link to="/contact" className="mt-2 block w-fit text-[12px] text-white/80 transition-colors hover:text-white">Contact</Link>
+            </div>
+          </div>
         </div>
-        <div className="md:px-7">
-          <h2 className="mb-3 font-display text-[13px] font-bold">Resources</h2>
-          {['Case Studies', 'Insights & Articles', 'Tax Updates', 'FAQs'].map((item) => <a key={item} href="#process" className="mt-2 block w-fit text-[12px] text-white/80 transition-colors hover:text-white">{item}</a>)}
-        </div>
-        <div className="md:px-7">
-          <h2 className="mb-3 font-display text-[13px] font-bold">Company</h2>
-          <Link to="/about" className="mt-2 block w-fit text-[12px] text-white/80 transition-colors hover:text-white">About Us</Link><Link to="/about" className="mt-2 block w-fit text-[12px] text-white/80 transition-colors hover:text-white">Our Team</Link><Link to="/contact" className="mt-2 block w-fit text-[12px] text-white/80 transition-colors hover:text-white">Careers</Link><Link to="/contact" className="mt-2 block w-fit text-[12px] text-white/80 transition-colors hover:text-white">Contact</Link>
-        </div>
-        <div className=" self-start rounded-[18px]  p-1 text-white bacwkdrop-blur-sm lg:ml-2">
-          <Link to="/contact" className="glass-border group flex items-center justify-between gap-3 rounded-full bg-white px-4 py-3.5 font-display text-[13px] font-extrabold text-ink"><span className="flex items-center gap-2.5"><CalendarDays size={18} className="text-primary" /><RollingText>Book a Consultation</RollingText></span><ArrowUpRight size={17} /></Link>
-          <div className="px-3 pb-1">
-            <a href={company.contact.phone.href} className="flex items-center gap-2.5 pt-3.5 text-[12px]"><Phone size={16} className="shrink-0 text-white" />{company.contact.phone.display}</a>
-            <a href={company.contact.mobile.href} className="flex items-center gap-2.5 pt-3.5 text-[12px]"><Smartphone size={16} className="shrink-0 text-white" />{company.contact.mobile.display}</a>
-            <a href={`mailto:${company.contact.email}`} className="flex items-center gap-2.5 pt-3.5 text-[12px]"><Mail size={16} className="shrink-0 text-white" />{company.contact.email}</a>
-            <a href={company.contact.maps} target="_blank" rel="noreferrer" className="flex items-start gap-2.5 pt-3.5 text-[11px] leading-snug"><MapPin size={16} className="mt-0.5 shrink-0 text-white" />{company.contact.address.full}</a>
+        <div className="self-start rounded-[18px] border border-white/10 bg-navy-dark/70 p-3 text-white backdrop-blur-sm md:col-span-4 lg:col-span-1 lg:ml-2 lg:border-0 lg:bg-transparent lg:p-1">
+          <Link to="/contact" className="glass-border group flex items-center justify-between gap-3 rounded-full bg-white px-4 py-3.5 font-display text-[13px] font-extrabold text-ink"><span className="flex items-center gap-2.5"><CalendarDays size={18} className="shrink-0 text-primary" /><RollingText>Book a Consultation</RollingText></span><ArrowUpRight size={17} className="shrink-0" /></Link>
+          <div className="grid gap-1 px-2 pb-1 sm:grid-cols-2 sm:gap-x-4 md:grid-cols-4 lg:block lg:px-3">
+            <a href={company.contact.phone.href} className="flex items-center gap-2.5 pt-3.5 text-[12px] text-white/90 hover:text-white"><Phone size={16} className="shrink-0 text-white" />{company.contact.phone.display}</a>
+            <a href={company.contact.mobile.href} className="flex items-center gap-2.5 pt-3.5 text-[12px] text-white/90 hover:text-white"><Smartphone size={16} className="shrink-0 text-white" />{company.contact.mobile.display}</a>
+            <a href={`mailto:${company.contact.email}`} className="flex min-w-0 items-center gap-2.5 pt-3.5 text-[12px] break-all text-white/90 hover:text-white"><Mail size={16} className="shrink-0 text-white" />{company.contact.email}</a>
+            <a href={company.contact.maps} target="_blank" rel="noreferrer" className="flex items-start gap-2.5 pt-3.5 text-[11px] leading-snug text-white/85 hover:text-white sm:col-span-2 md:col-span-1"><MapPin size={16} className="mt-0.5 shrink-0 text-white" />{company.contact.address.full}</a>
           </div>
         </div>
       </Container>
