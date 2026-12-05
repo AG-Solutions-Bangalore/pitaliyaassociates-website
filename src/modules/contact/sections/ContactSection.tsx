@@ -47,7 +47,7 @@ export function ContactSection() {
           <div className="pointer-events-none absolute -right-24 -top-36 -z-10 h-[420px] w-[420px] rounded-full bg-primary/30 blur-3xl" aria-hidden="true" />
           <div className="pointer-events-none absolute -bottom-44 left-1/3 -z-10 h-[360px] w-[560px] rounded-full border border-white/10" aria-hidden="true" />
           <div className="relative z-10 grid items-center gap-8 lg:grid-cols-[1fr_0.92fr] lg:gap-4">
-            <div className="max-w-[590px]">
+            <div className="max-w-147.5">
               <p data-contact-reveal className="flex items-center gap-4 font-display text-xs font-extrabold uppercase tracking-[0.22em] text-white/75 after:h-px after:w-12 after:bg-white/45">Contact Pitaliya &amp; Associates</p>
               <h1 data-contact-reveal id="contact-title" className="mt-5 max-w-[600px] font-serif text-[clamp(2.9rem,5.5vw,5.2rem)] font-semibold leading-[0.9] tracking-[-0.06em]">Let&apos;s make your next <em className="italic text-[#71bdff]">financial decision</em> clearer.</h1>
               <p data-contact-reveal className="mt-6 max-w-[480px] text-[15px] leading-7 text-white/75">Tell us what you&apos;re working on. We&apos;ll help you find the right accounting, taxation, compliance or advisory support.</p>
