@@ -12,23 +12,26 @@ import type {
  */
 export const CONTACT_FORM_WEBMCP: {
   form: DeclarativeFormAttributes
-  fields: Record<'name' | 'lastName' | 'email' | 'message', DeclarativeParamAttributes>
+  fields: Record<
+    'userName' | 'userEmail' | 'userMobile' | 'userMessage',
+    DeclarativeParamAttributes
+  >
 } = {
   form: {
     toolname: 'submit_contact_enquiry',
-    tooldescription: `Prepare a consultation enquiry for ${company.name} (${company.profession}) via email.`,
+    tooldescription: `Submit a consultation enquiry for ${company.name} (${company.profession}).`,
   },
   fields: {
-    name: {
-      toolparamdescription: 'The enquirer’s first or given name.',
+    userName: {
+      toolparamdescription: 'The enquirer’s full name.',
     },
-    lastName: {
-      toolparamdescription: 'The enquirer’s family or last name.',
-    },
-    email: {
+    userEmail: {
       toolparamdescription: 'The enquirer’s reply email address.',
     },
-    message: {
+    userMobile: {
+      toolparamdescription: 'The enquirer’s mobile or phone number.',
+    },
+    userMessage: {
       toolparamdescription:
         'Brief summary of accounting, taxation, audit, or compliance enquiry.',
     },

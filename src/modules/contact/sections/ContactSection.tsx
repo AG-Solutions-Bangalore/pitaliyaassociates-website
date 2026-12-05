@@ -1,13 +1,22 @@
 import type { FormEvent } from 'react'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { ArrowUpRight, CheckCircle2, Globe2, Mail, MapPin, Phone, Send, Smartphone } from 'lucide-react'
+import {
+  AlertCircle,
+  ArrowUpRight,
+  CheckCircle2,
+  Globe2,
+  Loader2,
+  Mail,
+  MapPin,
+  Phone,
+  Send,
+  Smartphone,
+} from 'lucide-react'
 import { Container, RollingText } from '@/components/ui'
 import { company } from '@/constant/company'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { CONTACT_FORM_WEBMCP } from '@/seo'
-
-const CONTACT_EMAIL = company.contact.email
 
 const contactDetails = [
   { icon: Mail, label: 'Email us', value: company.contact.email, href: `mailto:${company.contact.email}` },
@@ -16,24 +25,20 @@ const contactDetails = [
   { icon: MapPin, label: 'Visit our office', value: company.contact.address.full, href: company.contact.maps },
 ]
 
-const inputClassName = 'mt-2 h-12 w-full rounded-xl border border-line bg-canvas px-4 text-sm text-ink outline-none transition-all placeholder:text-ink-subtle focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10'
+const inputClassName =
+  'mt-2 h-12 w-full rounded-xl border border-line bg-canvas px-4 text-sm text-ink outline-none transition-all placeholder:text-ink-subtle focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10 disabled:cursor-not-allowed disabled:opacity-60'
 
-function handleSubmit(event: FormEvent<HTMLFormElement>) {
-  event.preventDefault()
-  const data = new FormData(event.currentTarget)
-  const name = String(data.get('name') ?? '')
-  const lastName = String(data.get('lastName') ?? '')
-  const email = String(data.get('email') ?? '')
-  const message = String(data.get('message') ?? '')
-  const subject = encodeURIComponent(`Contact request — ${name} ${lastName}`)
-  const body = encodeURIComponent(`Name: ${name} ${lastName}\nEmail: ${email}\n\n${message}`)
-  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`
-}
+type SubmitState =
+  | { status: 'idle' }
+  | { status: 'submitting' }
+  | { status: 'success'; message: string }
+  | { status: 'error'; message: string }
 
 export function ContactSection() {
   const scope = useRef<HTMLElement>(null)
   const [searchParams] = useSearchParams()
   const selectedService = searchParams.get('service') ?? ''
+  const [submitState, setSubmitState] = useState<SubmitState>({ status: 'idle' })
 
   useGSAP(() => {
     const mm = gsap.matchMedia()
@@ -43,6 +48,81 @@ export function ContactSection() {
     })
     return () => mm.revert()
   }, { scope })
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = event.currentTarget
+    const data = new FormData(form)
+
+    const userName = String(data.get('userName') ?? '').trim()
+    const userEmail = String(data.get('userEmail') ?? '').trim()
+    const userMobile = String(data.get('userMobile') ?? '').trim()
+    const userMessage = String(data.get('userMessage') ?? '').trim()
+
+    if (!userName || !userEmail || !userMobile || !userMessage) {
+      setSubmitState({
+        status: 'error',
+        message: 'Please fill in all required fields before submitting.',
+      })
+      return
+    }
+
+    const payload = new FormData()
+    payload.append('userName', userName)
+    payload.append('userEmail', userEmail)
+    payload.append('userMobile', userMobile)
+    payload.append('userMessage', userMessage)
+
+    setSubmitState({ status: 'submitting' })
+
+    try {
+      const response = await fetch(company.contact.enquiryEndpoint, {
+        method: 'POST',
+        body: payload,
+      })
+
+      const contentType = response.headers.get('content-type') ?? ''
+      let serverMessage = ''
+
+      if (contentType.includes('application/json')) {
+        const json = (await response.json()) as {
+          success?: boolean
+          status?: string
+          message?: string
+          error?: string
+        }
+        serverMessage = json.message ?? json.error ?? ''
+        if (!response.ok || json.success === false || json.status === 'error') {
+          throw new Error(serverMessage || 'Unable to send your enquiry right now.')
+        }
+      } else {
+        const text = (await response.text()).trim()
+        if (!response.ok) {
+          throw new Error(text || 'Unable to send your enquiry right now.')
+        }
+        serverMessage = text
+      }
+
+      form.reset()
+      setSubmitState({
+        status: 'success',
+        message:
+          serverMessage && serverMessage.length < 180
+            ? serverMessage
+            : 'Thank you. Your enquiry has been sent to our team.',
+      })
+    } catch (error) {
+      setSubmitState({
+        status: 'error',
+        message:
+          error instanceof Error
+            ? `${error.message} You can also reach us directly at ${company.contact.email} or ${company.contact.phone.display}.`
+            : `Unable to send your enquiry right now. Please contact us at ${company.contact.email}.`,
+      })
+    }
+  }
+
+  const isSubmitting = submitState.status === 'submitting'
 
   return (
     <section ref={scope} className="bg-canvas py-6 sm:py-10 lg:py-12" aria-labelledby="contact-title">
@@ -80,15 +160,132 @@ export function ContactSection() {
             <a href={company.contact.website} target="_blank" rel="noreferrer" className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-bold text-primary transition-colors hover:text-navy"><Globe2 size={17} />pitalia.in <ArrowUpRight size={14} /></a>
           </aside>
 
-          <form data-contact-reveal onSubmit={handleSubmit} {...CONTACT_FORM_WEBMCP.form} className="rounded-2xl bg-white p-5 shadow-[0_18px_55px_rgb(8_39_68_/_0.1)] sm:rounded-[1.75rem] sm:p-8 lg:p-10">
-            <div className="flex flex-col justify-between gap-2.5 sm:flex-row sm:items-end sm:gap-3"><div><p className="font-display text-xs font-extrabold uppercase tracking-[0.2em] text-primary">Enquiry form</p><h2 className="mt-3 font-serif text-2xl font-semibold leading-none tracking-[-0.04em] text-ink sm:text-4xl sm:tracking-[-0.05em]">Tell us what you need.</h2></div><p className="text-left text-xs leading-5 text-ink-muted sm:max-w-[210px] sm:text-right">Your details go directly to our consultation team.</p></div>
-            <div className="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5">
-              <div><label htmlFor="name" className="font-display text-xs font-extrabold uppercase tracking-[0.12em] text-ink">Name</label><input id="name" name="name" type="text" required autoComplete="given-name" placeholder="Your name" {...CONTACT_FORM_WEBMCP.fields.name} className={inputClassName} /></div>
-              <div><label htmlFor="lastName" className="font-display text-xs font-extrabold uppercase tracking-[0.12em] text-ink">Last name</label><input id="lastName" name="lastName" type="text" required autoComplete="family-name" placeholder="Your last name" {...CONTACT_FORM_WEBMCP.fields.lastName} className={inputClassName} /></div>
-              <div className="sm:col-span-2"><label htmlFor="email" className="font-display text-xs font-extrabold uppercase tracking-[0.12em] text-ink">Your email<span className="text-primary">*</span></label><input id="email" name="email" type="email" required autoComplete="email" placeholder="Your email address" {...CONTACT_FORM_WEBMCP.fields.email} className={inputClassName} /></div>
+          <form
+            data-contact-reveal
+            action={company.contact.enquiryEndpoint}
+            method="POST"
+            onSubmit={handleSubmit}
+            {...CONTACT_FORM_WEBMCP.form}
+            className="rounded-2xl bg-white p-5 shadow-[0_18px_55px_rgb(8_39_68_/_0.1)] sm:rounded-[1.75rem] sm:p-8 lg:p-10"
+          >
+            <div className="flex flex-col justify-between gap-2.5 sm:flex-row sm:items-end sm:gap-3">
+              <div>
+                <p className="font-display text-xs font-extrabold uppercase tracking-[0.2em] text-primary">Enquiry form</p>
+                <h2 className="mt-3 font-serif text-2xl font-semibold leading-none tracking-[-0.04em] text-ink sm:text-4xl sm:tracking-[-0.05em]">Tell us what you need.</h2>
+              </div>
+              <p className="text-left text-xs leading-5 text-ink-muted sm:max-w-[210px] sm:text-right">Your details go directly to our consultation team.</p>
             </div>
-            <div className="mt-4 sm:mt-5"><label htmlFor="message" className="font-display text-xs font-extrabold uppercase tracking-[0.12em] text-ink">Message<span className="text-primary">*</span></label><textarea id="message" name="message" key={selectedService} defaultValue={selectedService ? `Enquiry regarding ${selectedService}: ` : ''} required rows={5} placeholder="Enter your message" {...CONTACT_FORM_WEBMCP.fields.message} className={`${inputClassName} h-auto py-3 leading-6`} /></div>
-            <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:items-center sm:justify-between"><p className="text-xs leading-5 text-ink-muted">By sending this enquiry, you&apos;ll open your default email app.</p><button type="submit" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-navy px-6 font-display text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-primary sm:w-auto"><RollingText>Send enquiry</RollingText><Send size={16} /></button></div>
+
+            <div className="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5">
+              <div>
+                <label htmlFor="userName" className="font-display text-xs font-extrabold uppercase tracking-[0.12em] text-ink">
+                  Full name<span className="text-primary">*</span>
+                </label>
+                <input
+                  id="userName"
+                  name="userName"
+                  type="text"
+                  required
+                  disabled={isSubmitting}
+                  autoComplete="name"
+                  placeholder="Your full name"
+                  {...CONTACT_FORM_WEBMCP.fields.userName}
+                  className={inputClassName}
+                />
+              </div>
+              <div>
+                <label htmlFor="userMobile" className="font-display text-xs font-extrabold uppercase tracking-[0.12em] text-ink">
+                  Mobile number<span className="text-primary">*</span>
+                </label>
+                <input
+                  id="userMobile"
+                  name="userMobile"
+                  type="tel"
+                  required
+                  disabled={isSubmitting}
+                  autoComplete="tel"
+                  inputMode="tel"
+                  placeholder="Your mobile number"
+                  {...CONTACT_FORM_WEBMCP.fields.userMobile}
+                  className={inputClassName}
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label htmlFor="userEmail" className="font-display text-xs font-extrabold uppercase tracking-[0.12em] text-ink">
+                  Your email<span className="text-primary">*</span>
+                </label>
+                <input
+                  id="userEmail"
+                  name="userEmail"
+                  type="email"
+                  required
+                  disabled={isSubmitting}
+                  autoComplete="email"
+                  placeholder="Your email address"
+                  {...CONTACT_FORM_WEBMCP.fields.userEmail}
+                  className={inputClassName}
+                />
+              </div>
+            </div>
+
+            <div className="mt-4 sm:mt-5">
+              <label htmlFor="userMessage" className="font-display text-xs font-extrabold uppercase tracking-[0.12em] text-ink">
+                Message<span className="text-primary">*</span>
+              </label>
+              <textarea
+                id="userMessage"
+                name="userMessage"
+                key={selectedService}
+                defaultValue={selectedService ? `Enquiry regarding ${selectedService}: ` : ''}
+                required
+                disabled={isSubmitting}
+                rows={5}
+                placeholder="Enter your message"
+                {...CONTACT_FORM_WEBMCP.fields.userMessage}
+                className={`${inputClassName} h-auto py-3 leading-6`}
+              />
+            </div>
+
+            {submitState.status === 'success' && (
+              <div
+                role="status"
+                className="mt-5 flex items-start gap-2.5 rounded-xl border border-primary/25 bg-accent-soft px-4 py-3 text-sm text-navy"
+              >
+                <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+                <span>{submitState.message}</span>
+              </div>
+            )}
+
+            {submitState.status === 'error' && (
+              <div
+                role="alert"
+                className="mt-5 flex items-start gap-2.5 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900"
+              >
+                <AlertCircle size={18} className="mt-0.5 shrink-0 text-red-600" aria-hidden="true" />
+                <span>{submitState.message}</span>
+              </div>
+            )}
+
+            <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs leading-5 text-ink-muted">We use these details only to respond to your enquiry.</p>
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-navy px-6 font-display text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-primary disabled:pointer-events-none disabled:opacity-70 sm:w-auto"
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader2 size={16} className="animate-spin" aria-hidden="true" />
+                    <span>Sending...</span>
+                  </>
+                ) : (
+                  <>
+                    <RollingText>Send enquiry</RollingText>
+                    <Send size={16} aria-hidden="true" />
+                  </>
+                )}
+              </button>
+            </div>
           </form>
         </div>
       </Container>

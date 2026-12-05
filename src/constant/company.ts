@@ -94,6 +94,7 @@ export const company = {
       full: 'Hospital Road, near Railway Station, Vidisha, Madhya Pradesh – 464001, India',
     },
     website: 'https://pitalia.in',
+    enquiryEndpoint: 'https://pitaliyaassociates.in/send-mail.php',
     maps: 'https://maps.google.com/maps?q=Pitalia%20%26%20Associates%20(Chartered%20Accountants),%20HOSPITAL%20ROAD,%20near%20RAILWAY%20STATION,%20Madhya%20Pradesh%20464001',
   },
   socials,

@@ -86,7 +86,7 @@ export function generateLlmsTxt(
     '',
     '- Content on this website is informational and factual in accordance with ICAI ethical guidelines.',
     '- No professional fee schedules, promotional claims, client lists, or testimonials are published.',
-    '- Consultation enquiries on /contact require explicit user review before email submission.',
+    '- Consultation enquiries on /contact require explicit user review before submission.',
     `- Sitemap: ${siteUrl}/sitemap.xml`,
     '',
   ].join('\n')
