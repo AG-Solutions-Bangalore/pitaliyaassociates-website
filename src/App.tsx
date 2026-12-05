@@ -1,8 +1,18 @@
+import { useMemo } from 'react'
 import { RouterProvider } from 'react-router-dom'
-import { router } from '@/router'
+import { createAppRouter } from '@/router'
+import { SeoProvider } from '@/seo'
 
-function App() {
-  return <RouterProvider router={router} />
+type AppRouter = ReturnType<typeof createAppRouter>
+
+function App({ router }: { router?: AppRouter }) {
+  const appRouter = useMemo(() => router ?? createAppRouter(), [router])
+
+  return (
+    <SeoProvider>
+      <RouterProvider router={appRouter} />
+    </SeoProvider>
+  )
 }
 
 export default App

@@ -34,7 +34,7 @@ export function Footer() {
             {company.socials.map((social) => {
               const { Icon, className, iconClassName } = socialIcons[social.id]
               return (
-                <a key={social.id} href={social.href} aria-label={social.label} className={cn('liquid-glass grid h-10 w-10 place-items-center rounded-full transition-transform duration-200 hover:-translate-y-0.5', className)}>
+                <a key={social.id} href={social.href} target="_blank" rel="noreferrer" aria-label={social.label} className={cn('liquid-glass grid h-10 w-10 place-items-center rounded-full transition-transform duration-200 hover:-translate-y-0.5', className)}>
                   <Icon className={cn('h-[18px] w-[18px]', iconClassName)} />
                 </a>
               )
@@ -44,19 +44,21 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 md:col-span-3 md:grid-cols-3 md:gap-6 lg:contents">
           <div className="lg:px-7">
             <h2 className="mb-3 font-display text-[13px] font-bold">Services</h2>
-            {companyServices.map((service) => <a key={service.title} href="#services" className="mt-2 block w-fit text-[12px] text-white/80 transition-colors hover:text-white">{service.title}</a>)}
+            {companyServices.map((service) => <Link key={service.title} to={`/contact?service=${encodeURIComponent(service.title)}`} className="mt-2 block w-fit text-[12px] text-white/80 transition-colors hover:text-white">{service.title}</Link>)}
           </div>
           <div className="lg:px-7">
-            <h2 className="mb-3 font-display text-[13px] font-bold">Resources</h2>
-            {['Case Studies', 'Insights & Articles', 'Tax Updates', 'FAQs'].map((item) => <a key={item} href="#process" className="mt-2 block w-fit text-[12px] text-white/80 transition-colors hover:text-white">{item}</a>)}
+            <h2 className="mb-3 font-display text-[13px] font-bold">Quick Links</h2>
+            <Link to="/" className="mt-2 block w-fit text-[12px] text-white/80 transition-colors hover:text-white">Home</Link>
+            <Link to="/#process" className="mt-2 block w-fit text-[12px] text-white/80 transition-colors hover:text-white">Working Process</Link>
+            <Link to="/privacy-policy" className="mt-2 block w-fit text-[12px] text-white/80 transition-colors hover:text-white">Privacy Policy</Link>
+            <Link to="/terms-and-conditions" className="mt-2 block w-fit text-[12px] text-white/80 transition-colors hover:text-white">Terms &amp; Conditions</Link>
           </div>
           <div className="col-span-2 sm:col-span-1 lg:px-7">
             <h2 className="mb-3 font-display text-[13px] font-bold">Company</h2>
             <div className="grid grid-cols-2 gap-x-6 sm:block">
               <Link to="/about" className="mt-2 block w-fit text-[12px] text-white/80 transition-colors hover:text-white">About Us</Link>
-              <Link to="/about" className="mt-2 block w-fit text-[12px] text-white/80 transition-colors hover:text-white">Our Team</Link>
-              <Link to="/contact" className="mt-2 block w-fit text-[12px] text-white/80 transition-colors hover:text-white">Careers</Link>
               <Link to="/contact" className="mt-2 block w-fit text-[12px] text-white/80 transition-colors hover:text-white">Contact</Link>
+              <a href={company.contact.maps} target="_blank" rel="noreferrer" className="mt-2 block w-fit text-[12px] text-white/80 transition-colors hover:text-white">Directions</a>
             </div>
           </div>
         </div>
@@ -72,7 +74,7 @@ export function Footer() {
       </Container>
       <Container className="relative z-10 flex flex-col gap-3 border-t border-white/15 py-5 text-[13px] text-white/80 sm:flex-row sm:items-center sm:justify-between">
         <span>© {currentYear} {company.name}. All rights reserved. <span className="text-white/50">FRN: {company.frn}</span></span>
-        <div className="flex flex-wrap gap-x-5 gap-y-2"><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Service</a><a href="#sitemap">Sitemap</a></div>
+        <div className="flex flex-wrap gap-x-5 gap-y-2"><Link to="/privacy-policy" className="transition-colors hover:text-white">Privacy Policy</Link><Link to="/terms-and-conditions" className="transition-colors hover:text-white">Terms &amp; Conditions</Link><a href="/sitemap.xml" className="transition-colors hover:text-white">Sitemap</a></div>
       </Container>
     </footer>
   )

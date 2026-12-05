@@ -24,12 +24,8 @@ export const socials: readonly SocialLink[] = [
   {
     id: 'facebook',
     label: 'Facebook',
-    href: 'https://www.facebook.com/cavidisha',
+    href: 'https://www.facebook.com/cavidisha/',
   },
-  { id: 'linkedin', label: 'LinkedIn', href: '#linkedin' },
-  { id: 'instagram', label: 'Instagram', href: '#instagram' },
-  { id: 'youtube', label: 'YouTube', href: '#youtube' },
-  { id: 'x', label: 'X', href: '#x' },
 ]
 
 export const services: readonly Service[] = [
@@ -98,7 +94,7 @@ export const company = {
       full: 'Hospital Road, near Railway Station, Vidisha, Madhya Pradesh – 464001, India',
     },
     website: 'https://pitalia.in',
-    maps: 'https://www.google.com/maps?cid=5709333787010256985',
+    maps: 'https://maps.google.com/maps?q=Pitalia%20%26%20Associates%20(Chartered%20Accountants),%20HOSPITAL%20ROAD,%20near%20RAILWAY%20STATION,%20Madhya%20Pradesh%20464001',
   },
   socials,
 } as const

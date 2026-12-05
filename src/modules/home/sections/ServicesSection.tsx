@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { Calculator, FileCheck2, LineChart, Laptop, PieChart, ReceiptText } from 'lucide-react'
 import { Container } from '@/components/ui'
 import { services as companyServices } from '@/constant/company'
@@ -25,26 +26,27 @@ export function ServicesSection() {
           </div>
           <div className="grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-3">
             {services.map(({ title, icon: Icon, image }) => (
-              <article
-                className="flex flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl bg-canvas p-3 text-center text-ink sm:grid sm:min-h-[103px] sm:grid-cols-[43%_1fr] sm:items-center sm:gap-0 sm:rounded-[18px] sm:p-0 sm:text-left"
+              <Link
+                to={`/contact?service=${encodeURIComponent(title)}`}
+                className="group flex flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl bg-canvas p-3 text-center text-ink transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:grid sm:min-h-[103px] sm:grid-cols-[43%_1fr] sm:items-center sm:gap-0 sm:rounded-[18px] sm:p-0 sm:text-left"
                 key={title}
               >
                 <div className="grid h-16 w-full place-items-center sm:min-h-[103px] sm:p-2">
                   <img
                     data-service-image
                     src={image}
-                    alt=""
-                    aria-hidden="true"
+                    alt={`${title} service illustration by Pitalia & Associates`}
+                    title={title}
                     loading="lazy"
                     decoding="async"
-                    className="h-16 w-full object-contain sm:h-[88px]"
+                    className="h-16 w-full object-contain transition-transform duration-200 group-hover:scale-105 sm:h-[88px]"
                   />
                 </div>
                 <div className="flex items-center justify-center gap-1.5 sm:justify-start sm:gap-2 sm:px-2 sm:pr-3">
                   <Icon className="shrink-0 text-primary" size={16} strokeWidth={1.8} aria-hidden="true" />
                   <h3 className="font-display text-[12px] font-extrabold leading-[1.12] tracking-[-0.03em] sm:text-[13px] lg:text-sm lg:leading-[1.05] lg:tracking-[-0.04em]">{title}</h3>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </div>

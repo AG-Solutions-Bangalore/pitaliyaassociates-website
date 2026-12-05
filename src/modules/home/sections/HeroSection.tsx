@@ -42,7 +42,10 @@ export function HeroSection() {
       >
         <img
           src="/images/hero_section_hero_image.png"
-          alt=""
+          width={2172}
+          height={724}
+          alt="Pitalia & Associates Chartered Accountants firm professional hero image"
+          title="Pitalia & Associates Chartered Accountants Vidisha"
           fetchPriority="high"
           decoding="async"
           className="h-full w-full object-cover object-[94%_45%]"
