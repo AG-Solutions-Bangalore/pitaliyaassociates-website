@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils'
 
 const navigation = [
   { label: 'Home', to: '/' },
+  { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ] as const
 

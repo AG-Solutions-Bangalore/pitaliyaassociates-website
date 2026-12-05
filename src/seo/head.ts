@@ -31,6 +31,18 @@ function getRoutePreloadLinks(pathname: string): Array<Record<string, string>> {
     ]
   }
 
+  if (pathname === '/about') {
+    return [
+      {
+        rel: 'preload',
+        as: 'image',
+        type: 'image/webp',
+        href: '/images/about-office-pitaliya.webp',
+        fetchpriority: 'high',
+      },
+    ]
+  }
+
   if (pathname === '/contact') {
     return [
       {
