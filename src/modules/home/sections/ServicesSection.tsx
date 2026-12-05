@@ -35,9 +35,11 @@ export function ServicesSection() {
                   <img
                     data-service-image
                     src={image}
+                    width={320}
+                    height={320}
                     alt={`${title} service illustration by Pitalia & Associates`}
                     title={title}
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                     className="h-16 w-full object-contain transition-transform duration-200 group-hover:scale-105 sm:h-[88px]"
                   />

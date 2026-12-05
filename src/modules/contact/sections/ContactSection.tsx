@@ -62,7 +62,7 @@ export function ContactSection() {
             </div>
             <div data-contact-art className="relative mx-auto w-full max-w-[270px] sm:max-w-[380px] lg:-mr-8 lg:max-w-[540px]">
               <div className="absolute inset-8 rounded-full bg-primary/20 blur-3xl" aria-hidden="true" />
-              <img src="/images/contact-consultation-3d.png" width={1536} height={1024} alt="3D illustration of a financial document, envelope, chat bubble and approval checkmark" title="Financial consultation illustration" className="relative z-10 h-auto w-full drop-shadow-[0_30px_30px_rgb(0_0_0_/_0.28)]" />
+              <img src="/images/contact-consultation-3d.webp" width={1080} height={720} fetchPriority="high" decoding="sync" alt="3D illustration of a financial document, envelope, chat bubble and approval checkmark" title="Financial consultation illustration" className="relative z-10 h-auto w-full drop-shadow-[0_30px_30px_rgb(0_0_0_/_0.28)]" />
             </div>
           </div>
         </div>

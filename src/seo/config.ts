@@ -34,7 +34,7 @@ export const DEFAULT_SEO = {
   description: company.description,
   locale: 'en_IN',
   themeColor: '#08233e',
-  ogImagePath: '/images/hero_section_hero_image.png',
+  ogImagePath: '/images/hero_section_hero_image.webp',
   ogImageAlt: `${company.name} — ${company.profession}`,
   keywords: [
     company.name,
@@ -51,19 +51,19 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     title: DEFAULT_SEO.defaultTitle,
     description: company.description,
     schemaType: 'WebPage',
-    ogImage: '/images/hero_section_hero_image.png',
+    ogImage: '/images/hero_section_hero_image.webp',
   },
   '/about': {
     title: `About Us`,
     description: company.about,
     schemaType: 'AboutPage',
-    ogImage: '/images/about-office-pitaliya.png',
+    ogImage: '/images/about-office-pitaliya.webp',
   },
   '/contact': {
     title: `Contact Us`,
     description: `Get in touch with ${company.name}, ${company.profession}. Office at ${company.contact.address.full}. Call ${company.contact.phone.display} or ${company.contact.mobile.display}. Email ${company.contact.email}.`,
     schemaType: 'ContactPage',
-    ogImage: '/images/contact-consultation-3d.png',
+    ogImage: '/images/contact-consultation-3d.webp',
   },
   '/privacy-policy': {
     title: 'Privacy Policy',

@@ -53,7 +53,7 @@ export function createOrganizationSchema(): WithContext<AccountingService> {
     description: company.description,
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/favicon/favicon.svg`,
-    image: `${SITE_URL}/images/hero_section_hero_image.png`,
+    image: `${SITE_URL}/images/hero_section_hero_image.webp`,
     email: company.contact.email,
     telephone: `+91-${company.contact.mobile.display}`,
     taxID: company.frn,

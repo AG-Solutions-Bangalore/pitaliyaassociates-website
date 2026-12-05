@@ -9,6 +9,43 @@ export interface HeadTagDescriptors {
   scripts: Array<{ type: string; innerHTML: string }>
 }
 
+function getRoutePreloadLinks(pathname: string): Array<Record<string, string>> {
+  if (pathname === '/') {
+    return [
+      {
+        rel: 'preload',
+        as: 'image',
+        type: 'image/webp',
+        href: '/images/hero_section_hero_image.webp',
+        media: '(min-width: 768px)',
+        fetchpriority: 'high',
+      },
+      {
+        rel: 'preload',
+        as: 'image',
+        type: 'image/webp',
+        href: '/images/hero_section_hero_image-mobile.webp',
+        media: '(max-width: 767px)',
+        fetchpriority: 'high',
+      },
+    ]
+  }
+
+  if (pathname === '/contact') {
+    return [
+      {
+        rel: 'preload',
+        as: 'image',
+        type: 'image/webp',
+        href: '/images/contact-consultation-3d.webp',
+        fetchpriority: 'high',
+      },
+    ]
+  }
+
+  return []
+}
+
 export function buildHeadDescriptors(seo: ResolvedSeo): HeadTagDescriptors {
   const schemas = buildPageSchemas(seo)
   const robots = seo.noIndex
@@ -56,12 +93,14 @@ export function buildHeadDescriptors(seo: ResolvedSeo): HeadTagDescriptors {
 export function getPrerenderHead(pathname: string) {
   const seo = resolveSeo(pathname)
   const descriptors = buildHeadDescriptors(seo)
+  const preloadLinks = getRoutePreloadLinks(seo.pathname)
 
   const elements = new Set<
     | { type: 'meta'; props: Record<string, string> }
     | { type: 'link'; props: Record<string, string> }
     | { type: 'script'; props: { type: string; 'data-ssg-seo': string; children: string } }
   >([
+    ...preloadLinks.map((props) => ({ type: 'link' as const, props })),
     ...descriptors.meta.map((props) => ({
       type: 'meta' as const,
       props: { ...props, 'data-ssg-seo': 'true' },

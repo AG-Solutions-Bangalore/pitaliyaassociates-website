@@ -31,36 +31,20 @@ export default function HomePage() {
       const servicesSection = scope.current?.querySelector<HTMLElement>('#services')
       const serviceImages = gsap.utils.toArray<HTMLElement>('[data-service-image]')
       if (servicesSection && serviceImages.length > 0) {
-        gsap.fromTo(serviceImages,
-          {
-            y: 26,
-            z: -40,
-            scale: 0.72,
-            rotationY: 22,
-            rotationZ: -4,
-            filter: 'blur(4px)',
-            transformPerspective: 700,
-            transformOrigin: '50% 70%',
+        gsap.from(serviceImages, {
+          y: 12,
+          scale: 0.94,
+          duration: 0.42,
+          ease: 'power2.out',
+          stagger: { each: 0.04, from: 'start' },
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: servicesSection,
+            start: 'top 94%',
+            toggleActions: 'play none none none',
+            immediateRender: false,
           },
-          {
-            y: 0,
-            z: 0,
-            scale: 1,
-            rotationY: 0,
-            rotationZ: 0,
-            filter: 'blur(0px)',
-            duration: 0.9,
-            ease: 'back.out(1.55)',
-            stagger: { each: 0.1, from: 'center' },
-            clearProps: 'transform,filter',
-            scrollTrigger: {
-              trigger: servicesSection,
-              start: 'top 78%',
-              toggleActions: 'play none none none',
-              immediateRender: false,
-            },
-          },
-        )
+        })
       }
     })
 

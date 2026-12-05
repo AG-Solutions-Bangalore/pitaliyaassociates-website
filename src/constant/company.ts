@@ -32,32 +32,32 @@ export const services: readonly Service[] = [
   {
     title: 'Audit & Assurance',
     icon: 'calculator',
-    image: '/images/service-audit-3d.png',
+    image: '/images/service-audit-3d.webp',
   },
   {
     title: 'Taxation & GST',
     icon: 'receipt',
-    image: '/images/service-tax-3d.png',
+    image: '/images/service-tax-3d.webp',
   },
   {
     title: 'Accounting & Bookkeeping',
     icon: 'laptop',
-    image: '/images/service-bookkeeping-3d.png',
+    image: '/images/service-bookkeeping-3d.webp',
   },
   {
     title: 'Regulatory Compliance',
     icon: 'file-check',
-    image: '/images/service-compliance-3d.png',
+    image: '/images/service-compliance-3d.webp',
   },
   {
     title: 'Business Advisory',
     icon: 'line-chart',
-    image: '/images/service-advisory-3d.png',
+    image: '/images/service-advisory-3d.webp',
   },
   {
     title: 'Financial Reporting',
     icon: 'pie-chart',
-    image: '/images/service-reporting-3d.png',
+    image: '/images/service-reporting-3d.webp',
   },
 ]
 

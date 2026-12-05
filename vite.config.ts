@@ -155,11 +155,6 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,webp,avif}'],
-        globIgnores: [
-          '**/home-hero-generated.png',
-          '**/about-office-generated.png',
-          '**/service-icons-generated.png',
-        ],
         // Prerendered SSG pages have their own */index.html; do not hijack
         // route refreshes like /contact with root index.html in the SW.
         navigateFallback: undefined,
