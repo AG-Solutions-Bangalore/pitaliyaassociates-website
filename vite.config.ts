@@ -153,19 +153,7 @@ function optimizeHtmlCriticalPathPlugin(): Plugin {
 
         let html = String(asset.source)
 
-        // 1. Inline render-blocking stylesheet to eliminate an extra RTT before FCP.
-        html = html.replace(
-          /<link\s+rel="stylesheet"[^>]*href="\/([^"]+\.css)"[^>]*>/gi,
-          (match, cssPath: string) => {
-            const cssAsset = bundle[cssPath]
-            if (cssAsset && cssAsset.type === 'asset') {
-              return `<style>${String(cssAsset.source)}</style>`
-            }
-            return match
-          },
-        )
-
-        // 2. Move LCP image preload links to the top of <head> right after viewport.
+        // 1. Move LCP image preload links to the top of <head> right after viewport.
         const imagePreloads: string[] = []
         html = html.replace(
           /<link\s+rel="preload"\s+as="image"[^>]*>\s*/gi,
@@ -181,7 +169,7 @@ function optimizeHtmlCriticalPathPlugin(): Plugin {
           )
         }
 
-        // 3. Move module entry script to end of <body> so <head> stays non-blocking.
+        // 2. Move module entry script to end of <body> so <head> stays non-blocking.
         const moduleScripts: string[] = []
         html = html.replace(
           /<script\s+type="module"[^>]*src="[^"]+"[^>]*><\/script>\s*/gi,

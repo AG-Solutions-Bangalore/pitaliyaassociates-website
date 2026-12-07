@@ -150,7 +150,7 @@ export function LegalDocumentSection({
             </div>
           </aside>
 
-          <article className="rounded-2xl bg-white p-6 shadow-[0_18px_55px_rgb(8_39_68_/_0.08)] sm:rounded-[1.75rem] sm:p-9 lg:p-11">
+          <div className="rounded-2xl bg-white p-6 shadow-[0_18px_55px_rgb(8_39_68_/_0.08)] sm:rounded-[1.75rem] sm:p-9 lg:p-11">
             <div className="divide-y divide-line">
               {sections.map((section, index) => (
                 <section
@@ -187,7 +187,7 @@ export function LegalDocumentSection({
                 </section>
               ))}
             </div>
-          </article>
+          </div>
         </div>
       </Container>
     </section>

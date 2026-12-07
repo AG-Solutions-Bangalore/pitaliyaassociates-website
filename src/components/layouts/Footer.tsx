@@ -33,7 +33,7 @@ export function Footer() {
             <span className="grid gap-1 font-gotham leading-none"><strong className="text-[18px] font-extrabold tracking-[-0.045em] sm:text-[19px]">{company.name}</strong><small className="text-[9px] font-bold uppercase tracking-[0.19em] text-white/75">{company.profession}</small></span>
           </Link>
           <p className="mt-4 max-w-[300px] text-[13px] leading-[1.65] text-white/80 sm:mt-5">{company.shortDescription}</p>
-          <div className="mt-5 flex flex-wrap gap-2.5" aria-label="Social media">
+          <nav className="mt-5 flex flex-wrap gap-2.5" aria-label="Social media">
             {company.socials.map((social) => {
               const { Icon, className, iconClassName } = socialIcons[social.id]
               return (
@@ -42,7 +42,7 @@ export function Footer() {
                 </a>
               )
             })}
-          </div>
+          </nav>
         </div>
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 md:col-span-3 md:grid-cols-3 md:gap-6 lg:contents">
           <div className="lg:px-7">

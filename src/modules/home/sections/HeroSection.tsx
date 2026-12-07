@@ -91,12 +91,12 @@ export function HeroSection() {
               <RollingText>Explore Services</RollingText>
             </a>
           </div>
-          <div
+          <ul
             className="mt-6 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5 md:mt-7"
             aria-label="Firm strengths"
           >
             {highlights.map(({ icon: Icon, title, detail }, index) => (
-              <div className="flex items-center gap-1.5 sm:gap-2" key={title}>
+              <li className="flex items-center gap-1.5 sm:gap-2" key={title}>
                 <Icon
                   className="shrink-0 text-primary"
                   size={20}
@@ -113,9 +113,9 @@ export function HeroSection() {
                     aria-hidden="true"
                   />
                 )}
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </Container>
     </section>

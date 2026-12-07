@@ -102,9 +102,11 @@
         rgb(255 255 255 / 0.08) 56%,
         rgb(255 255 255 / 0.45) 78%,
         rgb(0 0 0 / 0.18) 100%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+    -webkit-mask-clip: content-box, border-box;
     -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+    mask-clip: content-box, border-box;
     mask-composite: exclude;
     pointer-events: none;
   }
@@ -136,9 +138,11 @@
         rgb(255 255 255 / 0.1) 46%,
         rgb(255 255 255 / 0.38) 70%,
         rgb(0 0 0 / 0.28) 100%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+    -webkit-mask-clip: content-box, border-box;
     -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+    mask-clip: content-box, border-box;
     mask-composite: exclude;
     pointer-events: none;
   }
