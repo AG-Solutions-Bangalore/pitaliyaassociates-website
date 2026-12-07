@@ -18,6 +18,8 @@ export interface ResolvedSeo extends RouteSeoConfig {
   canonical: string
   formattedTitle: string
   siteName: string
+  author: string
+  publisher: string
   locale: string
   ogImage: string
   ogImageAlt: string
@@ -30,8 +32,10 @@ export const SITE_URL = company.contact.website.replace(/\/+$/, '')
 export const DEFAULT_SEO = {
   siteName: company.name,
   titleTemplate: `%s | ${company.name}`,
-  defaultTitle: `${company.name} | ${company.profession} in ${company.contact.address.locality}, ${company.contact.address.region}`,
+  defaultTitle: `${company.name} | ${company.profession} in ${company.contact.address.locality}`,
   description: company.description,
+  author: company.name,
+  publisher: company.name,
   locale: 'en_IN',
   themeColor: '#08233e',
   ogImagePath: '/images/hero_section_hero_image.webp',
@@ -111,6 +115,8 @@ export function resolveSeo(
       ? merged.title
       : DEFAULT_SEO.titleTemplate.replace('%s', merged.title),
     siteName: DEFAULT_SEO.siteName,
+    author: DEFAULT_SEO.author,
+    publisher: DEFAULT_SEO.publisher,
     locale: DEFAULT_SEO.locale,
     ogImage,
     ogImageAlt: DEFAULT_SEO.ogImageAlt,

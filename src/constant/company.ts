@@ -61,11 +61,15 @@ export const services: readonly Service[] = [
   },
 ]
 
+const firmName = 'Pitalia & Associates'
+const firmProfession = 'Chartered Accountants'
+const firmLocality = 'Vidisha'
+
 export const company = {
-  name: 'Pitalia & Associates',
-  legalName: 'Pitalia & Associates',
+  name: firmName,
+  legalName: firmName,
   shortName: 'Pitalia',
-  profession: 'Chartered Accountants',
+  profession: firmProfession,
   frn: '018876C',
   about:
     'Pitalia & Associates is a Chartered Accountancy firm serving individuals, families, and growing businesses. We combine technical depth with a practical, relationship-led approach.',
@@ -87,15 +91,45 @@ export const company = {
     },
     address: {
       street: 'Hospital Road, near Railway Station',
-      locality: 'Vidisha',
+      locality: firmLocality,
       region: 'Madhya Pradesh',
       postalCode: '464001',
       country: 'India',
       full: 'Hospital Road, near Railway Station, Vidisha, Madhya Pradesh – 464001, India',
     },
-    website: 'https://pitalia.in',
+    website: 'https://pitaliyaassociates.in',
     enquiryEndpoint: 'https://pitaliyaassociates.in/send-mail.php',
     maps: 'https://maps.google.com/maps?q=Pitalia%20%26%20Associates%20(Chartered%20Accountants),%20HOSPITAL%20ROAD,%20near%20RAILWAY%20STATION,%20Madhya%20Pradesh%20464001',
   },
   socials,
+} as const
+
+/** Descriptive `title` attributes for links and images, derived from `company`. */
+export const siteTitles = {
+  links: {
+    home: `${firmName} – ${firmProfession} in ${firmLocality}`,
+    about: `About ${firmName} – CA Firm in ${firmLocality}`,
+    contact: `Contact ${firmName} – ${firmProfession}`,
+    services: 'Explore Our Chartered Accountant Services',
+    processHome: 'Our Accounting and Tax Service Process',
+    processInner: 'Our Accounting and Tax Services Process',
+    privacyPolicy: `Read ${firmName} Privacy Policy`,
+    termsAndConditions: `Read ${firmName} Terms and Conditions`,
+    sitemap: `View ${firmName} XML Sitemap`,
+    googleMaps: `Find ${firmName} Office in ${firmLocality} on Google Maps`,
+    email: `Email ${firmName}`,
+    phonePrimary: `Call ${firmName} – Primary Contact Number`,
+    phoneAlternate: `Call ${firmName} – Alternate Contact Number`,
+    officialWebsite: `Visit ${firmName} Official Website`,
+  },
+  images: {
+    aboutOffice: `${firmName} ${firmProfession} Office in ${firmLocality}`,
+    consultation: 'Financial consultation illustration',
+  },
+  serviceEnquiry: (title: string) => `Enquire About ${title} Services`,
+  serviceImage: (title: string) =>
+    `${title.replace(/\s*&\s*/g, ' and ')} Services by ${firmName}`,
+  process: (isHome: boolean) =>
+    isHome ? siteTitles.links.processHome : siteTitles.links.processInner,
+  social: (label: string) => `Follow ${firmName} on ${label}`,
 } as const

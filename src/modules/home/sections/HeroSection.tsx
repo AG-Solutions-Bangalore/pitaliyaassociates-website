@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, BarChart3, Check, ChevronRight, ShieldCheck } from 'lucide-react'
 import { Container, RollingText } from '@/components/ui'
-import { company } from '@/constant/company'
+import { company, siteTitles } from '@/constant/company'
 
 const highlights = [
   { icon: Check, title: 'Accurate', detail: 'Reporting' },
@@ -75,6 +75,7 @@ export function HeroSection() {
             <Link
               className="group glass-border inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-navy px-5 font-display text-[14px] font-bold text-white shadow-[0_10px_24px_rgb(8_35_62_/_0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary sm:min-h-11 sm:w-auto sm:text-[13px] md:shadow-none"
               to="/contact"
+              title={siteTitles.links.contact}
             >
               <RollingText>Book a Consultation</RollingText>{' '}
               <ArrowUpRight size={17} strokeWidth={2.2} />
@@ -82,6 +83,7 @@ export function HeroSection() {
             <a
               className="group inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-navy px-5 font-display text-[13px] font-bold text-navy transition-all duration-200 hover:-translate-y-0.5 hover:bg-white sm:w-auto"
               href="#services"
+              title={siteTitles.links.services}
             >
               <span className="grid h-6 w-6 place-items-center rounded-full border border-navy">
                 <ChevronRight size={14} fill="currentColor" />

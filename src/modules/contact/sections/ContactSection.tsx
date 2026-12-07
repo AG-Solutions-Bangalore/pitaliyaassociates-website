@@ -14,14 +14,14 @@ import {
   Smartphone,
 } from 'lucide-react'
 import { Container, RollingText } from '@/components/ui'
-import { company } from '@/constant/company'
+import { company, siteTitles } from '@/constant/company'
 import { CONTACT_FORM_WEBMCP } from '@/seo'
 
 const contactDetails = [
-  { icon: Mail, label: 'Email us', value: company.contact.email, href: `mailto:${company.contact.email}` },
-  { icon: Phone, label: 'Call our office', value: company.contact.phone.display, href: company.contact.phone.href },
-  { icon: Smartphone, label: 'Speak to our team', value: company.contact.mobile.display, href: company.contact.mobile.href },
-  { icon: MapPin, label: 'Visit our office', value: company.contact.address.full, href: company.contact.maps },
+  { icon: Mail, label: 'Email us', value: company.contact.email, href: `mailto:${company.contact.email}`, title: siteTitles.links.email },
+  { icon: Phone, label: 'Call our office', value: company.contact.phone.display, href: company.contact.phone.href, title: siteTitles.links.phonePrimary },
+  { icon: Smartphone, label: 'Speak to our team', value: company.contact.mobile.display, href: company.contact.mobile.href, title: siteTitles.links.phoneAlternate },
+  { icon: MapPin, label: 'Visit our office', value: company.contact.address.full, href: company.contact.maps, title: siteTitles.links.googleMaps },
 ]
 
 const inputClassName =
@@ -164,13 +164,13 @@ export function ContactSection() {
               <h1 data-contact-reveal id="contact-title" className="mt-4 max-w-[600px] font-serif text-[clamp(2.1rem,8.5vw,3.4rem)] font-semibold leading-[0.95] tracking-[-0.04em] sm:mt-5 sm:text-[clamp(2.8rem,5.5vw,5.2rem)] sm:leading-[0.9] sm:tracking-[-0.06em]">Let&apos;s make your next <em className="italic text-[#71bdff]">financial decision</em> clearer.</h1>
               <p data-contact-reveal className="mt-4 max-w-[480px] text-[14px] leading-6 text-white/75 sm:mt-6 sm:text-[15px] sm:leading-7">Tell us what you&apos;re working on. We&apos;ll help you find the right accounting, taxation, compliance or advisory support.</p>
               <div data-contact-reveal className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap">
-                <a href={company.contact.phone.href} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-white px-5 font-display text-[13px] font-bold text-navy transition-transform hover:-translate-y-0.5 sm:min-h-11 sm:w-auto"><Phone size={16} />Call our office <ArrowUpRight size={15} /></a>
-                <a href={`mailto:${company.contact.email}`} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-white/30 px-5 font-display text-[13px] font-bold text-white transition-colors hover:border-white hover:bg-white/10 sm:w-auto"><Mail size={16} />Send an email</a>
+                <a href={company.contact.phone.href} title={siteTitles.links.phonePrimary} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-white px-5 font-display text-[13px] font-bold text-navy transition-transform hover:-translate-y-0.5 sm:min-h-11 sm:w-auto"><Phone size={16} />Call our office <ArrowUpRight size={15} /></a>
+                <a href={`mailto:${company.contact.email}`} title={siteTitles.links.email} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-white/30 px-5 font-display text-[13px] font-bold text-white transition-colors hover:border-white hover:bg-white/10 sm:w-auto"><Mail size={16} />Send an email</a>
               </div>
             </div>
             <div data-contact-art className="relative mx-auto w-full max-w-[270px] sm:max-w-[380px] lg:-mr-8 lg:max-w-[540px]">
               <div className="absolute inset-8 rounded-full bg-primary/20 blur-3xl" aria-hidden="true" />
-              <img src="/images/contact-consultation-3d.webp" width={1080} height={720} fetchPriority="high" decoding="sync" alt="3D illustration of a financial document, envelope, chat bubble and approval checkmark" title="Financial consultation illustration" className="relative z-10 h-auto w-full drop-shadow-[0_30px_30px_rgb(0_0_0_/_0.28)]" />
+              <img src="/images/contact-consultation-3d.webp" width={1080} height={720} fetchPriority="high" decoding="sync" alt="3D illustration of a financial document, envelope, chat bubble and approval checkmark" title={siteTitles.images.consultation} className="relative z-10 h-auto w-full drop-shadow-[0_30px_30px_rgb(0_0_0_/_0.28)]" />
             </div>
           </div>
         </div>
@@ -183,9 +183,9 @@ export function ContactSection() {
             </div>
             <p className="mt-4 text-sm leading-6 text-ink-muted sm:mt-5">Choose the easiest way to reach our team and we&apos;ll take it from there.</p>
             <div className="mt-6 grid divide-y divide-line border-y border-line sm:grid-cols-2 sm:gap-4 sm:divide-y-0 sm:py-5 lg:mt-7 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:py-0">
-              {contactDetails.map(({ icon: Icon, label, value, href }) => <div className="flex gap-3.5 py-4 first:pt-5 last:pb-5 sm:py-1 lg:py-4 lg:first:pt-5 lg:last:pb-5" key={label}><span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white text-primary shadow-sm"><Icon size={17} strokeWidth={1.8} /></span><div className="min-w-0"><p className="font-display text-[11px] font-extrabold uppercase tracking-[0.12em] text-ink-subtle">{label}</p><a href={href} className="mt-1 block break-words text-sm font-medium leading-5 text-ink transition-colors hover:text-primary">{value}</a></div></div>)}
+              {contactDetails.map(({ icon: Icon, label, value, href, title }) => <div className="flex gap-3.5 py-4 first:pt-5 last:pb-5 sm:py-1 lg:py-4 lg:first:pt-5 lg:last:pb-5" key={label}><span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white text-primary shadow-sm"><Icon size={17} strokeWidth={1.8} /></span><div className="min-w-0"><p className="font-display text-[11px] font-extrabold uppercase tracking-[0.12em] text-ink-subtle">{label}</p><a href={href} title={title} className="mt-1 block break-words text-sm font-medium leading-5 text-ink transition-colors hover:text-primary">{value}</a></div></div>)}
             </div>
-            <a href={company.contact.website} target="_blank" rel="noreferrer" className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-bold text-primary transition-colors hover:text-navy"><Globe2 size={17} />pitalia.in <ArrowUpRight size={14} /></a>
+            <a href={company.contact.website} target="_blank" rel="noreferrer" title={siteTitles.links.officialWebsite} className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-bold text-primary transition-colors hover:text-navy"><Globe2 size={17} />{company.contact.website.replace(/^https?:\/\//, '')} <ArrowUpRight size={14} /></a>
           </aside>
 
           <form

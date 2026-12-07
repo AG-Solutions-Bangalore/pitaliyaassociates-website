@@ -67,6 +67,8 @@ export function buildHeadDescriptors(seo: ResolvedSeo): HeadTagDescriptors {
   const meta: Array<Record<string, string>> = [
     { name: 'description', content: seo.description },
     { name: 'keywords', content: seo.keywords },
+    { name: 'author', content: seo.author },
+    { name: 'publisher', content: seo.publisher },
     { name: 'robots', content: robots },
     { name: 'theme-color', content: DEFAULT_SEO.themeColor },
     { property: 'og:type', content: 'website' },

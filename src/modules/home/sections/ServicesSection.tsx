@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Calculator, FileCheck2, LineChart, Laptop, PieChart, ReceiptText } from 'lucide-react'
 import { Container } from '@/components/ui'
-import { services as companyServices } from '@/constant/company'
+import { services as companyServices, siteTitles } from '@/constant/company'
 import type { ServiceIcon } from '@/constant/company'
 
 const serviceIcons: Record<ServiceIcon, typeof Calculator> = {
@@ -28,6 +28,7 @@ export function ServicesSection() {
             {services.map(({ title, icon: Icon, image }) => (
               <Link
                 to={`/contact?service=${encodeURIComponent(title)}`}
+                title={siteTitles.serviceEnquiry(title)}
                 className="group flex flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl bg-canvas p-3 text-center text-ink transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:grid sm:min-h-[103px] sm:grid-cols-[43%_1fr] sm:items-center sm:gap-0 sm:rounded-[18px] sm:p-0 sm:text-left"
                 key={title}
               >
