@@ -104,24 +104,52 @@ export const company = {
   socials,
 } as const
 
-/** Descriptive `title` attributes for links and images, derived from `company`. */
-export const siteTitles = {
-  links: {
+/** Route-aware `title` attributes for links, derived from `company`. */
+export function getLinkTitles(pathname = '/') {
+  const normalized = pathname.replace(/\/+$/, '') || '/'
+  const isHome = normalized === '/'
+  const isAbout = normalized === '/about'
+  const isContact = normalized === '/contact'
+
+  return {
     home: `${firmName} – ${firmProfession} in ${firmLocality}`,
     about: `About ${firmName} – CA Firm in ${firmLocality}`,
     contact: `Contact ${firmName} – ${firmProfession}`,
     services: 'Explore Our Chartered Accountant Services',
-    processHome: 'Our Accounting and Tax Service Process',
-    processInner: 'Our Accounting and Tax Services Process',
-    privacyPolicy: `Read ${firmName} Privacy Policy`,
-    termsAndConditions: `Read ${firmName} Terms and Conditions`,
+    process: isHome
+      ? 'Our Accounting and Tax Service Process'
+      : 'Our Accounting and Tax Services Process',
+    privacyPolicy: isHome
+      ? 'Read Our Privacy Policy'
+      : `Read ${firmName} Privacy Policy`,
+    termsAndConditions: isHome
+      ? 'Read Our Terms and Conditions'
+      : `Read ${firmName} Terms and Conditions`,
     sitemap: `View ${firmName} XML Sitemap`,
-    googleMaps: `Find ${firmName} Office in ${firmLocality} on Google Maps`,
-    email: `Email ${firmName}`,
-    phonePrimary: `Call ${firmName} – Primary Contact Number`,
-    phoneAlternate: `Call ${firmName} – Alternate Contact Number`,
+    googleMaps: isHome
+      ? `Find ${firmName} on Google Maps – ${firmLocality}`
+      : isContact
+        ? `Find ${firmName} ${firmProfession} in ${firmLocality}`
+        : `Find ${firmName} Office in ${firmLocality} on Google Maps`,
+    email: isAbout ? `Send an Email to ${firmName}` : `Email ${firmName}`,
+    phonePrimary: isHome
+      ? `Call ${firmName} – Primary Contact`
+      : `Call ${firmName} – Primary Contact Number`,
+    phoneAlternate: isHome
+      ? `Call ${firmName} – Alternate Contact`
+      : `Call ${firmName} – Alternate Contact Number`,
     officialWebsite: `Visit ${firmName} Official Website`,
-  },
+    social: (label: string) => `Follow ${firmName} on ${label}`,
+    serviceEnquiry: (title: string) =>
+      isContact && title === 'Taxation & GST'
+        ? 'Enquire About Taxation and GST Services'
+        : `Enquire About ${title} Services`,
+  } as const
+}
+
+/** Descriptive `title` attributes for links and images, derived from `company`. */
+export const siteTitles = {
+  links: getLinkTitles('/'),
   images: {
     aboutOffice: `${firmName} ${firmProfession} Office in ${firmLocality}`,
     consultation: 'Financial consultation illustration',
@@ -129,7 +157,4 @@ export const siteTitles = {
   serviceEnquiry: (title: string) => `Enquire About ${title} Services`,
   serviceImage: (title: string) =>
     `${title.replace(/\s*&\s*/g, ' and ')} Services by ${firmName}`,
-  process: (isHome: boolean) =>
-    isHome ? siteTitles.links.processHome : siteTitles.links.processInner,
-  social: (label: string) => `Follow ${firmName} on ${label}`,
 } as const
