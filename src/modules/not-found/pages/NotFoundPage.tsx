@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Container, RollingText, buttonVariants } from '@/components/ui'
+import { siteTitles } from '@/constant/company'
 
 export default function NotFoundPage() {
   return (
@@ -14,7 +15,11 @@ export default function NotFoundPage() {
 
         The page you are looking for doesn’t exist or has moved.
       </p>
-      <Link to="/" className={buttonVariants({ className: 'glass-border group mt-8' })}>
+      <Link
+        to="/"
+        title={siteTitles.links.home}
+        className={buttonVariants({ className: 'glass-border group mt-8' })}
+      >
         <RollingText>Back to home</RollingText>
       </Link>
     </Container>

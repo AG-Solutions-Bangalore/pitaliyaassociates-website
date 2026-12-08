@@ -15,8 +15,10 @@ import {
   Smartphone,
 } from 'lucide-react'
 import { Container, RollingText } from '@/components/ui'
-import { company, services as companyServices } from '@/constant/company'
+import { company, getLinkTitles, services as companyServices, siteTitles } from '@/constant/company'
 import type { ServiceIcon } from '@/constant/company'
+
+const aboutLinks = getLinkTitles('/about')
 
 const principles = [
   {
@@ -104,6 +106,7 @@ export function AboutIntroSection() {
                 fetchPriority="high"
                 decoding="sync"
                 alt={`${company.name} office reception in ${company.contact.address.locality}`}
+                title={siteTitles.images.aboutOffice}
                 className="aspect-[16/10] h-auto w-full object-cover object-[62%_center] sm:aspect-[3/2]"
               />
             </div>
@@ -149,6 +152,7 @@ export function AboutIntroSection() {
                       href={company.contact.maps}
                       target="_blank"
                       rel="noreferrer"
+                      title={aboutLinks.googleMaps}
                       className="break-words transition-colors hover:text-primary"
                     >
                       {company.contact.address.full}
@@ -162,6 +166,7 @@ export function AboutIntroSection() {
                   <dd className="grid gap-1 text-ink">
                     <a
                       href={company.contact.phone.href}
+                      title={aboutLinks.phonePrimary}
                       className="inline-flex min-h-9 items-center gap-2 transition-colors hover:text-primary"
                     >
                       <Phone size={14} className="shrink-0 text-primary" aria-hidden="true" />
@@ -169,6 +174,7 @@ export function AboutIntroSection() {
                     </a>
                     <a
                       href={company.contact.mobile.href}
+                      title={aboutLinks.phoneAlternate}
                       className="inline-flex min-h-9 items-center gap-2 transition-colors hover:text-primary"
                     >
                       <Smartphone size={14} className="shrink-0 text-primary" aria-hidden="true" />
@@ -176,6 +182,7 @@ export function AboutIntroSection() {
                     </a>
                     <a
                       href={`mailto:${company.contact.email}`}
+                      title={aboutLinks.email}
                       className="inline-flex min-h-9 items-center gap-2 break-all transition-colors hover:text-primary"
                     >
                       <Mail size={14} className="shrink-0 text-primary" aria-hidden="true" />
@@ -187,6 +194,7 @@ export function AboutIntroSection() {
 
               <Link
                 to="/contact"
+                title={aboutLinks.contact}
                 className="group glass-border mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-navy px-5 font-display text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-primary"
               >
                 <RollingText>Get a Consultation</RollingText>
@@ -234,6 +242,7 @@ export function AboutIntroSection() {
                 </div>
                 <Link
                   to="/contact"
+                  title={aboutLinks.contact}
                   className="inline-flex min-h-9 w-fit items-center gap-1.5 font-display text-xs font-extrabold uppercase tracking-[0.14em] text-primary transition-colors hover:text-navy"
                 >
                   Enquire <ArrowUpRight size={14} aria-hidden="true" />
@@ -245,6 +254,7 @@ export function AboutIntroSection() {
                   <Link
                     key={title}
                     to={`/contact?service=${encodeURIComponent(title)}`}
+                    title={aboutLinks.serviceEnquiry(title)}
                     className="group flex min-w-0 items-center gap-3 rounded-2xl border border-line/80 bg-surface-card/65 p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:bg-surface-card sm:gap-3.5"
                   >
                     <img
@@ -252,6 +262,7 @@ export function AboutIntroSection() {
                       width={160}
                       height={160}
                       alt={`${title} illustration`}
+                      title={siteTitles.serviceImage(title)}
                       loading="lazy"
                       decoding="async"
                       className="size-11 shrink-0 object-contain transition-transform duration-200 group-hover:scale-105 sm:size-12"

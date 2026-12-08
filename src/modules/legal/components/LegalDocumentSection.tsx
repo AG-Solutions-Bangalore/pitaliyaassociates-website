@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react'
 import { Container } from '@/components/ui'
-import { company } from '@/constant/company'
+import { company, siteTitles } from '@/constant/company'
 
 export interface LegalSectionItem {
   id: string
@@ -83,6 +83,7 @@ export function LegalDocumentSection({
                   <a
                     key={section.id}
                     href={`#${section.id}`}
+                    title={section.title}
                     className="flex items-baseline gap-2.5 rounded-lg px-2.5 py-1.5 text-sm text-ink-muted transition-colors hover:bg-white hover:text-ink"
                   >
                     <span className="font-display text-[11px] font-bold text-primary">
@@ -107,6 +108,7 @@ export function LegalDocumentSection({
               <div className="mt-4 grid gap-3 border-t border-line pt-4 text-xs leading-5 text-ink-muted">
                 <a
                   href={`mailto:${company.contact.email}`}
+                  title={siteTitles.links.email}
                   className="flex items-center gap-2.5 text-ink transition-colors hover:text-primary"
                 >
                   <Mail size={15} className="shrink-0 text-primary" />
@@ -114,6 +116,7 @@ export function LegalDocumentSection({
                 </a>
                 <a
                   href={company.contact.phone.href}
+                  title={siteTitles.links.phonePrimary}
                   className="flex items-center gap-2.5 text-ink transition-colors hover:text-primary"
                 >
                   <Phone size={15} className="shrink-0 text-primary" />
@@ -125,6 +128,7 @@ export function LegalDocumentSection({
                   href={company.contact.maps}
                   target="_blank"
                   rel="noreferrer"
+                  title={siteTitles.links.googleMaps}
                   className="flex items-start gap-2.5 text-ink-muted transition-colors hover:text-primary"
                 >
                   <MapPin size={15} className="mt-0.5 shrink-0 text-primary" />
@@ -133,6 +137,11 @@ export function LegalDocumentSection({
               </div>
               <Link
                 to={relatedLink.to}
+                title={
+                  relatedLink.to === '/privacy-policy'
+                    ? siteTitles.links.privacyPolicy
+                    : siteTitles.links.termsAndConditions
+                }
                 className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-primary transition-colors hover:text-navy"
               >
                 {relatedLink.label}
@@ -141,7 +150,7 @@ export function LegalDocumentSection({
             </div>
           </aside>
 
-          <article className="rounded-2xl bg-white p-6 shadow-[0_18px_55px_rgb(8_39_68_/_0.08)] sm:rounded-[1.75rem] sm:p-9 lg:p-11">
+          <div className="rounded-2xl bg-white p-6 shadow-[0_18px_55px_rgb(8_39_68_/_0.08)] sm:rounded-[1.75rem] sm:p-9 lg:p-11">
             <div className="divide-y divide-line">
               {sections.map((section, index) => (
                 <section
@@ -178,7 +187,7 @@ export function LegalDocumentSection({
                 </section>
               ))}
             </div>
-          </article>
+          </div>
         </div>
       </Container>
     </section>

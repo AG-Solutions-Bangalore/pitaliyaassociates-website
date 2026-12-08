@@ -2,17 +2,17 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ArrowUpRight, Mail, MapPin, Phone, X } from 'lucide-react'
 import { Container, RollingText } from '@/components/ui'
-import { company } from '@/constant/company'
+import { company, getLinkTitles } from '@/constant/company'
 import { cn } from '@/lib/utils'
-
-const navigation = [
-  { label: 'Home', to: '/' },
-  { label: 'About', to: '/about' },
-  { label: 'Contact', to: '/contact' },
-] as const
 
 export function Header() {
   const { pathname } = useLocation()
+  const links = getLinkTitles(pathname)
+  const navigation = [
+    { label: 'Home', to: '/', title: links.home },
+    { label: 'About', to: '/about', title: links.about },
+    { label: 'Contact', to: '/contact', title: links.contact },
+  ] as const
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const isTransparent = pathname === '/' && !isScrolled && !isMenuOpen
@@ -65,6 +65,7 @@ export function Header() {
         <Link
           to="/"
           onClick={closeMenu}
+          title={links.home}
           className="flex shrink-0 items-center gap-2 text-ink sm:gap-2.5"
           aria-label={`${company.name} home`}
         >
@@ -87,6 +88,7 @@ export function Header() {
             <NavLink
               key={item.label}
               to={item.to}
+              title={item.title}
               end={item.to === '/'}
               className={({ isActive }) => navClass(isActive)}
             >
@@ -97,6 +99,7 @@ export function Header() {
 
         <Link
           to="/contact"
+          title={links.contact}
           className="group glass-border hidden min-h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-navy px-4 font-display text-[13px] font-bold text-white transition-colors duration-200 hover:-translate-y-0.5 hover:bg-primary md:inline-flex lg:px-5"
         >
           <RollingText>Get a Consultation</RollingText> <ArrowUpRight size={15} />
@@ -158,6 +161,7 @@ export function Header() {
               <Link
                 to="/"
                 onClick={closeMenu}
+                title={links.home}
                 className="flex items-center gap-2 text-ink"
                 aria-label={`${company.name} home`}
               >
@@ -194,6 +198,7 @@ export function Header() {
                     <NavLink
                       key={item.label}
                       to={item.to}
+                      title={item.title}
                       end={item.to === '/'}
                       onClick={closeMenu}
                       className={({ isActive }) =>
@@ -220,6 +225,7 @@ export function Header() {
                   <div className="mt-3 space-y-2.5 text-xs text-ink-muted">
                     <a
                       href={company.contact.phone.href}
+                      title={links.phonePrimary}
                       className="flex items-center gap-2.5 font-medium text-ink transition-colors hover:text-primary"
                     >
                       <Phone size={14} className="shrink-0 text-primary" aria-hidden="true" />
@@ -227,6 +233,7 @@ export function Header() {
                     </a>
                     <a
                       href={`mailto:${company.contact.email}`}
+                      title={links.email}
                       className="flex min-w-0 items-center gap-2.5 break-all font-medium text-ink transition-colors hover:text-primary"
                     >
                       <Mail size={14} className="shrink-0 text-primary" aria-hidden="true" />
@@ -245,6 +252,7 @@ export function Header() {
                 <Link
                   to="/contact"
                   onClick={closeMenu}
+                  title={links.contact}
                   className="group glass-border inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-navy px-5 font-display text-sm font-bold text-white shadow-[0_10px_24px_rgb(8_35_62_/_0.18)] transition-colors hover:bg-primary"
                 >
                   <RollingText>Get a Consultation</RollingText>
